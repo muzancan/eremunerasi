@@ -1397,3 +1397,38 @@ button:focus-visible,a:focus-visible{outline:3px solid #6ee7b7!important;outline
 @keyframes uiSoundIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.ui-sound-dock{right:13px;bottom:13px}.ui-sound-trigger{height:42px;padding:0 13px}}
 @media(prefers-reduced-motion:reduce){.ui-sound-panel,.ui-sound-trigger,.ui-sound-switch,.ui-sound-switch i{animation:none!important;transition:none!important}}
+
+/* CLAIM TRANSPARENCY — full-width, balanced data tables */
+.content .panel,
+.content .panel > .table-wrap,
+.content .panel > .table-wrap table {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.content .panel > .table-wrap {
+  display: block;
+  overflow-x: auto !important;
+  padding: 0 16px 16px;
+}
+.content .panel > .table-wrap table {
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.content .panel > .table-wrap th,
+.content .panel > .table-wrap td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  vertical-align: middle;
+}
+.content .panel > .table-wrap th {
+  line-height: 1.45;
+}
+.content .panel > .table-wrap td {
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  .content .panel > .table-wrap table { min-width: 760px; }
+}
