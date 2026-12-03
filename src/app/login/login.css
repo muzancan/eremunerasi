@@ -1,0 +1,918 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap');
+.neon-login-page{--cyan:#00e5ff;--cyan2:#00d4ff;--purple:#7b2fff;--pink:#ff2bd6;min-height:100svh;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;background:radial-gradient(ellipse at 12% 12%,#29205a55,transparent 38%),radial-gradient(ellipse at 88% 88%,#003b5755,transparent 38%),#070816;color:#eafaff;font-family:Montserrat,sans-serif;overflow-x:hidden}
+.neon-stage{width:min(576px,100%);height:min(1024px,calc(100svh - 28px));min-height:720px;aspect-ratio:9/16;position:relative;overflow:hidden;border:1px solid #8e70ff45;border-radius:18px;background:#08091b;box-shadow:0 0 55px #4b2c9a24,0 24px 80px #0009;display:grid;grid-template-rows:24% 38% 38%;isolation:isolate}
+.neon-wall{position:relative;overflow:hidden;background:linear-gradient(145deg,#201633,#11142d 55%,#17112d)}
+.neon-wall:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 43px,#0005 44px,#ffffff09 45px,#0005 47px),repeating-linear-gradient(90deg,transparent 0 95px,#0005 96px,#ffffff08 97px,#0005 99px);opacity:.65}
+.neon-wall:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,#00d4ff19,transparent 55%),linear-gradient(90deg,#05061155,transparent 50%,#05061155);pointer-events:none}
+.wall-cables{position:absolute;inset:0;width:100%;height:100%;opacity:.35}.wall-cables path{fill:none;stroke:#8b75a8;stroke-width:2}
+.wall-cables path:first-child{stroke:#070711;stroke-width:13}
+.neon-title{position:absolute;z-index:2;left:4%;right:4%;top:43%;transform:translateY(-50%);text-align:center;font:clamp(34px,8vw,48px)/1 'Bebas Neue';letter-spacing:.08em;color:#fff;text-shadow:0 0 2px #fff,0 0 8px #fff,0 0 16px #00d4ff,0 0 32px #00d4ff,0 0 48px #00d4ffbf,0 0 72px #7b2fff73;animation:neonFlicker 2.8s infinite}
+@keyframes neonFlicker{0%,18%,22%,55%,58%,100%{opacity:1}20%,57%{opacity:.12}}
+.neon-tube{position:absolute;right:8%;top:10%;height:76%;width:17px;border:3px solid #4c405c;border-radius:10px;background:#100e20;box-shadow:inset 0 0 8px #000,0 0 7px #000}
+.neon-tube:after{content:"";position:absolute;inset:5px 3px;border-radius:8px;background:#ff2bd6;box-shadow:0 0 5px #fff,0 0 12px #ff2bd6,0 0 26px #ff2bd6,0 0 44px #ff2bd6aa}
+.neon-wall-caption{position:absolute;bottom:9%;left:0;right:0;text-align:center;font-size:7px;letter-spacing:.2em;color:#8994b7}
+.neon-scene{position:relative;overflow:hidden;background:radial-gradient(ellipse at 65% 45%,#171644,transparent 60%),linear-gradient(135deg,#0a0c24,#12123a)}
+.neon-scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8e8bff0b 1px,transparent 1px),linear-gradient(90deg,#8e8bff0b 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(transparent,#000 15%,#000 90%,transparent)}
+.neon-scene:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 8% 50%,#00e5ff0c,transparent 35%),radial-gradient(circle at 95% 70%,#7b2fff18,transparent 30%);pointer-events:none}
+.power-label{position:absolute;z-index:3;left:7%;top:24%;font-size:8px;letter-spacing:.3em;color:#8191bb}
+.neon-socket{position:absolute;z-index:3;left:7%;top:36%;width:72px;height:83px;border:1px solid #8264c9a0;border-radius:11px;background:linear-gradient(145deg,#191a39,#090e27);box-shadow:inset 0 0 15px #000b,0 0 18px #7b2fff20;transition:.5s}
+.neon-socket:before{content:"";position:absolute;inset:11px;border:1px solid #6d5a9b66;border-radius:7px;background:#070b20}
+.neon-socket i{position:absolute;z-index:1;top:31px;width:5px;height:16px;border-radius:4px;background:#020615;box-shadow:inset 0 0 4px #000}.neon-socket i:first-child{left:26px}.neon-socket i:nth-child(2){right:26px}.neon-socket b{position:absolute;z-index:1;left:32px;top:51px;width:7px;height:4px;border-radius:50%;background:#020615}
+.neon-plug{position:absolute;z-index:5;left:-62px;top:calc(36% + 23px);width:48px;height:42px;display:grid;place-items:center;color:#a5faff;border:1px solid #5278a7;border-radius:9px;background:linear-gradient(145deg,#1d3154,#090e25);box-shadow:0 0 9px #00d4ff33;transform:rotate(-8deg)}
+.neon-plug:before,.neon-plug:after{content:"";position:absolute;right:-12px;width:15px;height:4px;border-radius:3px;background:#9dfaff;box-shadow:0 0 5px #00e5ff,0 0 12px #00e5ff}.neon-plug:before{top:8px}.neon-plug:after{bottom:8px}.neon-plug i{position:absolute;left:8px;top:8px;width:5px;height:5px;border-radius:50%;background:#00e5ff;box-shadow:0 0 9px #00e5ff}
+.neon-cable{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}.neon-cable path{fill:none;stroke:#5362b9;stroke-width:3;opacity:.48}.neon-cable .electric-flow{stroke:#00e5ff;stroke-width:2;stroke-dasharray:5 13;filter:drop-shadow(0 0 5px #00e5ff);opacity:0}
+.powered .neon-socket{border-color:#00e5ff;box-shadow:0 0 9px #00e5ff,0 0 28px #00d4ff88,inset 0 0 17px #00d4ff30}.powered .neon-cable .electric-flow{opacity:1;animation:electricFlow 1s linear infinite}@keyframes electricFlow{to{stroke-dashoffset:-36}}
+.plug-hint{position:absolute;left:7%;bottom:12%;font-size:8px;letter-spacing:.12em;color:#8191bb;opacity:.48}.powered .plug-hint{opacity:0}
+.neon-login-sign{position:absolute;z-index:4;right:5%;top:10%;width:48%;height:80%;border-radius:7px;background:#08123a;border:1px solid #00e5ff;box-shadow:0 0 5px #00e5ff,0 0 15px #00d4ff88,inset 0 0 24px #00d4ff13;opacity:0;transform:scale(.94);overflow:hidden}
+.neon-login-sign:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#d9ffff;box-shadow:0 0 8px #00e5ff,0 0 20px #00e5ff}.neon-login-sign:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#ff2bd6,#fff,#7b2fff);box-shadow:0 0 10px #ff2bd6,0 0 20px #ff2bd6}
+.card-on .neon-login-sign{opacity:1;transform:scale(1);animation:cardIgnite .8s steps(1,end) both}@keyframes cardIgnite{0%,12%,22%{opacity:.12;filter:brightness(2)}6%,18%,30%,100%{opacity:1;filter:brightness(1)}}
+.neon-led{position:absolute;right:10px;top:10px;width:6px;height:6px;border-radius:50%;background:#4dffbd;box-shadow:0 0 7px #4dffbd,0 0 15px #4dffbd}
+.neon-login-content{position:relative;z-index:2;padding:clamp(11px,2vw,17px);opacity:0;transform:translateY(8px)}
+.form-on .neon-login-content{animation:reveal .7s .2s both}@keyframes reveal{to{opacity:1;transform:translateY(0)}}
+.neon-open{display:inline-block;border:1px solid #ff2bd6a8;color:#ff8be8;border-radius:3px;padding:3px 6px;font-size:7px;letter-spacing:.18em;margin:1px 0 8px}
+.neon-login-content h2{font:clamp(22px,4.4vw,28px)/.95 'Bebas Neue';letter-spacing:.05em;color:#00e5ff;text-shadow:0 0 5px #00e5ff,0 0 15px #00d4ff,0 0 26px #00d4ff99;margin:0 0 5px}
+.neon-subtitle{font-size:6px;letter-spacing:.22em;color:#8295c5;margin-bottom:13px}
+.neon-form label{display:block;margin:0 0 9px;color:#00dfff;font-size:7px;font-weight:700;letter-spacing:.18em}
+.neon-form input{display:block;width:100%;height:29px;margin-top:4px;padding:0 8px;background:#050a24;color:#e8fbff;border:1px solid #00dfff80;border-radius:5px;outline:none;font:9px Montserrat;letter-spacing:0;box-shadow:0 0 5px #00d4ff1c;transition:.2s}
+.neon-form input::placeholder{color:#61769e}.neon-form input:focus{border-color:#00e5ff;box-shadow:0 0 5px #00e5ff,0 0 14px #00d4ff65}
+.neon-password{position:relative}.neon-password input{padding-right:31px}.neon-password button{position:absolute;right:3px;top:7px;width:24px;height:24px;display:grid;place-items:center;border:0;background:transparent;color:#8db5d0;cursor:pointer}
+.neon-signin{width:100%;height:31px;margin-top:2px;background:#00dfff0b;border:1.5px solid #00e5ff;color:#cfffff;font:700 9px Montserrat;letter-spacing:.2em;border-radius:4px;text-shadow:0 0 7px #00e5ff;box-shadow:0 0 8px #00d4ff35;cursor:pointer;transition:.2s}
+.neon-signin:hover,.neon-signin:focus-visible{background:#00e5ff28;box-shadow:0 0 8px #00e5ff,0 0 22px #00d4ff77;outline:none}.neon-signin:active{transform:scale(.98)}.neon-signin:disabled{cursor:not-allowed;opacity:.55}
+.neon-error{display:flex;gap:6px;align-items:center;color:#ff9cb6;font-size:8px;line-height:1.35;margin:3px 0}
+.neon-form-footer{margin-top:9px;text-align:center;color:#7287b4;font-size:6px;letter-spacing:.08em}
+.neon-success{position:absolute;inset:0;z-index:3;display:grid;place-content:center;text-align:center;gap:9px;opacity:0;transform:scale(.9);pointer-events:none}
+.success-ring{width:56px;height:56px;border:1px solid #00e5ff;border-radius:50%;display:grid;place-items:center;margin:auto;color:#00e5ff;box-shadow:0 0 9px #00e5ff,inset 0 0 12px #00d4ff33;position:relative}.success-ring:after{content:"";position:absolute;inset:-7px;border:1px dashed #00e5ff88;border-radius:50%;animation:ringSpin 4s linear infinite}@keyframes ringSpin{to{transform:rotate(360deg)}}
+.neon-success strong{font:32px 'Bebas Neue';letter-spacing:.08em;color:#00e5ff;text-shadow:0 0 5px #00e5ff,0 0 20px #00d4ff}.neon-success small{font-size:7px;letter-spacing:.2em;color:#8196c3}
+.success-on .neon-login-content{animation:formFade .5s forwards}.success-on .neon-success{animation:successShow .7s .2s forwards}@keyframes formFade{to{opacity:0;transform:translateY(-8px)}}@keyframes successShow{to{opacity:1;transform:scale(1)}}
+.scene-footnote{position:absolute;z-index:2;left:7%;bottom:4%;display:flex;align-items:center;gap:5px;color:#7287ad;font-size:6px;letter-spacing:.1em}
+.neon-code-panel{position:relative;overflow:hidden;background:radial-gradient(circle at 100% 100%,#4d2ba833,transparent 32%),linear-gradient(145deg,#0b0b20,#101027);padding:12px}
+.neon-editor{height:100%;border:1px solid #9d54d866;border-radius:12px;background:#0b0b20ef;box-shadow:0 0 14px #7b2fff20,inset 0 0 22px #7b2fff0b;overflow:hidden}
+.neon-titlebar{height:31px;display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid #8b54bc35;background:#17142c;color:#b9b3d7;font:9px 'Fira Code'}
+.neon-titlebar>i{width:7px;height:7px;border-radius:50%;background:#b66cff}.neon-titlebar>i:nth-child(2){background:#c77dff}.neon-titlebar>i:nth-child(3){background:#4d8bff}.neon-titlebar span{margin-left:7px;padding:6px 10px;background:#0b0b20;border-radius:5px 5px 0 0}.neon-titlebar b{margin-left:10px;color:#786d9b;font-weight:400}.neon-titlebar small{margin-left:auto;color:#5f638b;font-size:7px;letter-spacing:.1em}
+.neon-code{padding:9px 8px;overflow:hidden;font:clamp(6px,1.5vw,9px)/1.42 'Fira Code',monospace;color:#c9d3ef}
+.code-line{display:flex;min-height:1.42em;white-space:pre}.line-no{width:22px;flex:none;margin-right:9px;text-align:right;color:#555575;user-select:none}.code-line code{font:inherit}.code-line.comment code{color:#7c9b91}.code-line.selector code{color:#c792ea}.code-line.code code{color:#c9d3ef}
+.code-signature{position:absolute;right:18px;bottom:5px;color:#555a85;font-size:6px;letter-spacing:.13em}.code-signature span{color:#00d4ff}
+.neon-page-footer{color:#657493;font:8px Montserrat;letter-spacing:.08em;text-align:center}
+@media(max-width:600px){.neon-login-page{padding:0;gap:0}.neon-stage{width:100vw;height:100svh;min-height:680px;border:0;border-radius:0}.neon-login-content{padding:clamp(9px,2.8vw,15px)}.neon-form input{height:clamp(27px,5.5vw,34px)}.neon-page-footer{display:none}}
+@media(max-height:760px) and (min-width:601px){.neon-stage{height:calc(100svh - 28px);min-height:620px}.neon-login-content{padding:8px}.neon-form label{margin-bottom:5px}.neon-subtitle{margin-bottom:7px}.neon-form-footer{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){.neon-stage *,.neon-stage *:before,.neon-stage *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.neon-title{opacity:1}}
+/* Layout final: hanya konsep neon sign, tanpa panel editor/kode */
+.neon-stage{grid-template-rows:24% 76%}
+.neon-login-sign{top:50%;height:min(410px,78%);transform:translateY(-50%) scale(.94)}
+.card-on .neon-login-sign{transform:translateY(-50%) scale(1)}
+.neon-login-content{padding:clamp(14px,2.6vw,22px)}
+.neon-login-content h2{font-size:clamp(25px,4.8vw,32px)}
+.neon-subtitle{font-size:7px;margin-bottom:17px}
+.neon-form label{font-size:8px;margin-bottom:12px}
+.neon-form input{height:36px;font-size:10px}
+.neon-password button{top:10px}
+.neon-signin{height:38px;font-size:10px;margin-top:5px}
+.neon-form-footer{font-size:7px;margin-top:13px}
+@media(max-width:600px){
+  .neon-stage{grid-template-rows:22% 78%}
+  .neon-login-sign{width:54%;right:4%;height:min(410px,76%)}
+  .neon-login-content{padding:clamp(11px,3vw,17px)}
+}
+
+
+/* Interaksi steker fisik dan identitas cyberpunk â€” override final */
+.neon-title{display:none!important}
+.cyber-portal-mark{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;z-index:2;text-align:center}
+.cyber-portal-mark b{font:clamp(27px,7vw,42px)/1 'Bebas Neue',sans-serif;letter-spacing:.16em;color:#eaffff;text-shadow:0 0 5px #fff,0 0 14px #00e5ff,0 0 30px #00d4ff,0 0 55px #7b2fff;animation:portalPulse 3.8s ease-in-out infinite}
+.cyber-portal-mark b em{font-style:normal;color:#ff2bd6;text-shadow:0 0 12px #ff2bd6}
+.cyber-portal-mark small{font:600 7px Montserrat,sans-serif;letter-spacing:.28em;color:#8da4ce}
+.cyber-portal-mark small span{color:#57ffd1;margin-left:9px;text-shadow:0 0 9px #57ffd1}
+.cyber-core{width:34px;height:34px;border:1px solid #00e5ff;border-radius:9px;display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 12px #00e5ff80,inset 0 0 12px #00e5ff33;animation:coreFloat 3s ease-in-out infinite}
+.cyber-core i{width:9px;height:9px;border-radius:50%;background:#00e5ff;box-shadow:0 0 8px #00e5ff,0 0 18px #00e5ff;display:block}
+.cyber-orbit{position:absolute;width:150px;height:55px;border:1px solid #00d4ff38;border-radius:50%;transform:rotate(-18deg);animation:orbitSpin 12s linear infinite}
+.orbit-two{width:190px;height:70px;border-color:#ff2bd638;transform:rotate(35deg);animation-direction:reverse}
+@keyframes portalPulse{0%,100%{filter:brightness(.85)}50%{filter:brightness(1.35)}}
+@keyframes coreFloat{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(225deg) translateY(-4px)}}
+@keyframes orbitSpin{to{rotate:360deg}}
+.neon-plug{left:1%;top:calc(36% + 20px);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .25s,border-color .25s;will-change:transform}
+.neon-plug:active{cursor:grabbing}
+.neon-plug.plug-in{cursor:grab;border-color:#00e5ff;box-shadow:0 0 12px #00e5ff,0 0 25px #00d4ff99,inset 0 0 12px #00d4ff44}
+.neon-socket{left:7%;top:36%;width:72px;height:83px}
+.neon-cable path{opacity:0;transition:opacity .35s}
+.powered .neon-cable path{opacity:.72;filter:drop-shadow(0 0 4px #00d4ff)}
+.powered .neon-cable .electric-flow{opacity:1}
+.neon-login-sign{visibility:hidden;pointer-events:none;right:5%;top:50%;height:min(410px,78%);transform:translateY(-50%) scale(.94);transition:opacity .45s,visibility .45s,box-shadow .45s}
+.card-on .neon-login-sign{visibility:visible;pointer-events:auto;transform:translateY(-50%) scale(1)}
+.neon-login-content{padding:clamp(14px,2.6vw,22px)}
+.neon-login-content h2{font-size:clamp(25px,4.8vw,32px)}
+.neon-subtitle{font-size:7px;margin-bottom:17px}
+.neon-form label{font-size:8px;margin-bottom:12px}
+.neon-form input{height:36px;font-size:10px}
+.neon-password button{top:10px}
+.neon-signin{height:38px;font-size:10px;margin-top:5px}
+.neon-form-footer{font-size:7px;margin-top:13px}
+.plug-hint{left:7%;bottom:8%;transition:opacity .3s}
+.powered .neon-socket{animation:socketIgnite .65s ease-out}
+@keyframes socketIgnite{0%{filter:brightness(1)}45%{filter:brightness(2.8)}100%{filter:brightness(1)}}
+@media(max-width:600px){
+ .neon-stage{grid-template-rows:22% 78%}
+ .neon-login-sign{width:min(58%,300px);right:3%;height:min(410px,74%)}
+ .neon-socket{left:5%;width:62px;height:74px}
+ .neon-plug{left:0%;top:calc(36% + 17px);width:43px;height:39px}
+ .neon-plug:before,.neon-plug:after{right:-10px;width:12px}
+ .cyber-orbit{width:125px}.orbit-two{width:155px}
+}
+@media(prefers-reduced-motion:reduce){.cyber-portal-mark *{animation:none!important}}
+
+/* Steker parkir di lantai kanan; kabel dan energi hanya aktif saat terhubung */
+.neon-plug{left:72%;top:78%;z-index:7;transform-origin:center;transform:translate3d(var(--plug-x,0),var(--plug-y,0),0) rotate(180deg);border-color:#48617f;background:linear-gradient(145deg,#17233b,#070c1e);box-shadow:0 5px 12px #0009,0 0 7px #00d4ff20;}
+.neon-plug:before,.neon-plug:after{left:-11px;right:auto;width:13px;background:#91a9bd;box-shadow:0 0 3px #8297ad;}
+.neon-plug:before{top:8px}.neon-plug:after{bottom:8px}
+.neon-plug:not(.plug-in):not(.plug-dragging){filter:brightness(.72);box-shadow:0 7px 12px #000b;}
+.neon-plug.plug-dragging{filter:brightness(1.3);box-shadow:0 0 12px #00e5ff99,0 8px 15px #0009;}
+.neon-socket{top:36%;left:7%;}
+.neon-cable path{opacity:0;transition:opacity .25s;}
+.neon-scene:not(.powered) .neon-cable{opacity:0;}
+.neon-scene.powered .neon-cable{opacity:1;}
+.neon-scene.powered .neon-cable path:first-child{opacity:.8;stroke:#6485c9;stroke-width:4;filter:drop-shadow(0 0 5px #00d4ff);}
+.neon-scene.powered .neon-cable .electric-flow{opacity:1;stroke:#00f5ff;stroke-width:2.5;stroke-dasharray:7 12;animation:electricFlow .65s linear infinite;}
+.neon-scene:not(.powered) .neon-socket{box-shadow:inset 0 0 15px #000b,0 5px 14px #0008;}
+.neon-scene.powered .neon-socket{border-color:#00e5ff;box-shadow:0 0 12px #00e5ff,0 0 30px #00d4ff99,inset 0 0 17px #00d4ff30;}
+.neon-login-sign{visibility:hidden!important;opacity:0!important;pointer-events:none!important;}
+.neon-stage.powered .neon-login-sign{visibility:visible!important;opacity:1!important;pointer-events:auto!important;}
+.neon-stage.powered .neon-login-content{opacity:1;}
+.neon-stage:not(.powered) .plug-hint{opacity:.65;}
+@media(max-width:600px){.neon-plug{left:70%;top:80%;}.neon-socket{left:5%;}}
+/* Koreksi selector daya: status berada pada .neon-stage */
+
+.neon-stage.powered .neon-cable{opacity:1!important;}
+.neon-stage.powered .neon-cable path:first-child{opacity:.85!important;}
+.neon-stage.powered .neon-cable .electric-flow{opacity:1!important;}
+.neon-stage:not(.powered) .neon-cable path{opacity:0!important;}
+
+/* DESKTOP FULLSCREEN + STEKER MENGHADAP STOPKONTAK */
+html,body{width:100%;height:100%;min-height:100%;margin:0!important;overflow:hidden!important}
+.neon-login-page{width:100vw;height:100vh;height:100dvh;min-height:0;padding:0;margin:0;gap:0;display:block;overflow:hidden}
+.neon-stage{width:100%;height:100%;height:100dvh;min-height:0;max-width:none;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;grid-template-rows:24% 76%;}
+.neon-wall,.neon-scene{min-width:0;min-height:0}
+.neon-scene{overflow:hidden}
+.neon-page-footer{display:none!important}
+/* Outlet dan steker dilihat dari sisi depan; pin steker mengarah ke kiri */
+.neon-socket{transform:none!important;backface-visibility:visible;}
+.neon-socket:before{background:linear-gradient(145deg,#080d24,#10132e);box-shadow:inset 0 2px 8px #000c;}
+.neon-socket i{background:#020615;box-shadow:0 0 2px #000;}
+.neon-plug{transform-origin:center center;}
+.neon-plug:before,.neon-plug:after{left:auto!important;right:-11px!important;width:14px!important;background:#a9faff!important;box-shadow:0 0 5px #00e5ff,0 0 12px #00e5ff!important;}
+.neon-plug{filter:drop-shadow(0 7px 7px #0009);}
+.neon-plug.plug-dragging{z-index:20;}
+@media(max-width:900px){.neon-login-sign{width:min(52%,430px);right:4%;}.neon-plug{left:72%;top:78%;}}
+@media(max-width:600px){.neon-stage{grid-template-rows:22% 78%;}.neon-login-sign{width:min(58%,340px);right:3%;}.neon-plug{left:70%;top:80%;}}
+
+/* Kabel fisik terlihat saat steker belum terpasang; arus hanya mengalir setelah terkoneksi */
+.neon-cable{opacity:1!important;z-index:2;overflow:visible}
+.neon-cable path:first-child{opacity:.78!important;stroke:#6679b9;stroke-width:3.2;filter:drop-shadow(0 0 2px #5266a7)}
+.neon-cable .electric-flow{opacity:0!important;stroke:#00f5ff;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:2 13;filter:drop-shadow(0 0 4px #00e5ff) drop-shadow(0 0 9px #00d4ff)}
+.neon-stage.powered .neon-cable .electric-flow{opacity:1!important;animation:electricFlow .58s linear infinite}
+.neon-stage:not(.powered) .neon-cable .electric-flow{animation:none!important}
+.neon-plug{z-index:8;touch-action:none}
+.neon-plug:before,.neon-plug:after{left:-11px!important;right:auto!important}
+
+/* ===== FIX PRESISI HARDWARE & LOGIN CARD ===== */
+.neon-stage{display:grid!important;grid-template-rows:22% 78%!important;width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important}
+.neon-wall{min-height:0}
+.neon-scene{min-height:0;position:relative}
+.power-label{left:8%!important;top:37%!important}
+.neon-socket{left:8%!important;top:45%!important;width:76px!important;height:88px!important;transform:none!important;border-radius:12px!important}
+.neon-socket:before{inset:10px!important}
+.neon-socket i{left:calc(50% - 2px)!important;right:auto!important;width:5px!important;height:17px!important;border-radius:3px!important}
+.neon-socket i:first-child{top:24px!important}
+.neon-socket i:nth-child(2){top:48px!important}
+.neon-socket b{left:calc(50% - 3px)!important;top:69px!important;width:6px!important;height:4px!important}
+.neon-plug{left:72%!important;top:78%!important;width:54px!important;height:46px!important;transform-origin:center!important;border-radius:10px!important;touch-action:none!important;cursor:grab!important}
+.neon-plug:before,.neon-plug:after{left:-13px!important;right:auto!important;width:15px!important;height:5px!important;border-radius:3px!important;background:#a8fbff!important;box-shadow:0 0 5px #00e5ff,0 0 12px #00e5ff!important}
+.neon-plug:before{top:9px!important;bottom:auto!important}
+.neon-plug:after{top:auto!important;bottom:9px!important}
+.neon-plug svg{width:27px;height:27px;transform:rotate(0deg)}
+.neon-plug.plug-dragging{z-index:30!important;cursor:grabbing!important}
+.neon-cable{inset:0!important;width:100%!important;height:100%!important;z-index:2!important;overflow:visible!important;pointer-events:none!important}
+.neon-cable path:first-child{stroke:#6077b9!important;stroke-width:3.4!important;opacity:.7!important;filter:drop-shadow(0 0 3px #627bd0)!important}
+.neon-cable .electric-flow{stroke:#00efff!important;stroke-width:2.7!important;stroke-linecap:round!important;stroke-dasharray:2 13!important;opacity:0!important}
+.neon-stage.powered .neon-cable .electric-flow{opacity:1!important;animation:electricFlow .55s linear infinite!important}
+.neon-stage:not(.powered) .neon-cable .electric-flow{opacity:0!important;animation:none!important}
+.neon-login-sign{visibility:hidden!important;opacity:0!important;pointer-events:none!important;right:7%!important;left:auto!important;top:50%!important;width:clamp(320px,29vw,440px)!important;height:min(620px,84%)!important;max-height:calc(100% - 40px)!important;transform:translateY(-50%) scale(.96)!important;border-radius:10px!important}
+.neon-stage.powered .neon-login-sign{visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform:translateY(-50%) scale(1)!important}
+.neon-login-content{padding:clamp(20px,2.1vw,30px)!important}
+.neon-login-content h2{font-size:clamp(30px,2.4vw,38px)!important}
+.neon-subtitle{font-size:8px!important;margin-bottom:24px!important}
+.neon-open{font-size:8px!important;padding:4px 8px!important;margin-bottom:12px!important}
+.neon-form label{font-size:9px!important;margin-bottom:17px!important}
+.neon-form input{height:44px!important;font-size:12px!important;padding:0 12px!important;margin-top:7px!important}
+.neon-password button{top:17px!important}
+.neon-signin{height:46px!important;font-size:11px!important;margin-top:9px!important}
+.neon-form-footer{font-size:7px!important;margin-top:17px!important}
+.neon-stage.powered .neon-socket{border-color:#00e5ff!important;box-shadow:0 0 12px #00e5ff,0 0 28px #00d4ff88,inset 0 0 16px #00d4ff22!important}
+.neon-stage.powered .neon-plug{border-color:#00e5ff!important;box-shadow:0 0 12px #00e5ff,0 0 24px #00d4ff99!important}
+.plug-hint{left:8%!important;bottom:7%!important}
+@media(max-width:900px){
+ .neon-login-sign{width:min(43vw,390px)!important;right:4%!important}
+ .neon-socket{left:6%!important}
+}
+@media(max-width:640px){
+ .neon-stage{grid-template-rows:19% 81%!important}
+ .neon-login-sign{width:min(76vw,360px)!important;height:min(570px,82%)!important;right:4%!important}
+ .neon-login-content{padding:18px!important}
+ .neon-login-content h2{font-size:30px!important}
+ .neon-subtitle{margin-bottom:16px!important}
+ .neon-form label{margin-bottom:12px!important}
+ .neon-form input{height:38px!important}
+ .neon-signin{height:40px!important}
+ .neon-socket{left:5%!important;top:43%!important;width:62px!important;height:74px!important}
+ .neon-socket i:first-child{top:19px!important}
+ .neon-socket i:nth-child(2){top:40px!important}
+ .neon-socket b{top:59px!important}
+ .neon-plug{left:70%!important;top:82%!important;width:48px!important;height:42px!important}
+ .neon-plug:before{top:8px!important}
+ .neon-plug:after{bottom:8px!important}
+ .plug-hint{font-size:7px!important;bottom:4%!important}
+}
+@media(max-height:720px) and (min-width:641px){
+ .neon-login-sign{height:88%!important}
+ .neon-login-content{padding:14px 20px!important}
+ .neon-subtitle{margin-bottom:12px!important}
+ .neon-form label{margin-bottom:9px!important}
+ .neon-form input{height:36px!important}
+ .neon-signin{height:38px!important}
+ .neon-form-footer{margin-top:9px!important}
+}
+
+
+/* ===== Koreksi kabel fisik dan posisi konektor ===== */
+.neon-scene{isolation:isolate}
+.neon-cable{inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;z-index:3!important;opacity:1!important}
+.neon-cable path:first-child{fill:none!important;stroke:#627bc8!important;stroke-width:4!important;stroke-linecap:round!important;opacity:.82!important;filter:drop-shadow(0 0 3px #617eff) drop-shadow(0 0 7px #00cfff)!important}
+.neon-cable .electric-flow{fill:none!important;stroke:#00f4ff!important;stroke-width:3!important;stroke-linecap:round!important;stroke-dasharray:3 17!important;opacity:0!important;filter:drop-shadow(0 0 5px #00e5ff) drop-shadow(0 0 11px #00bfff)!important}
+.neon-stage.powered .neon-cable .electric-flow{opacity:1!important;animation:electricFlow .48s linear infinite!important}
+.neon-stage:not(.powered) .neon-cable .electric-flow{opacity:0!important;animation:none!important}
+/* Steker menghadap kiri: dua pin sejajar vertikal dengan dua lubang stopkontak. */
+.neon-socket{z-index:5!important}
+.neon-plug{z-index:8!important;transform-origin:center!important;rotate:0deg!important}
+.neon-plug:before,.neon-plug:after{left:-13px!important;right:auto!important;width:15px!important;height:5px!important;background:#b7fbff!important;box-shadow:0 0 5px #00e5ff,0 0 13px #00d4ff!important}
+.neon-plug:before{top:9px!important;bottom:auto!important}
+.neon-plug:after{top:auto!important;bottom:9px!important}
+.neon-plug svg{transform:none!important}
+.neon-plug.plug-in{z-index:9!important}
+@media(max-width:640px){
+ .neon-plug:before,.neon-plug:after{left:-12px!important;width:14px!important}
+}
+
+/* Kabel standby: tetap tampak dari steker menuju area kartu, lalu memudar halus */
+.neon-cable .cable-unpowered{stroke:url(#unpoweredCableFade)!important;stroke-width:4.5!important;stroke-linecap:round!important;opacity:1!important;filter:drop-shadow(0 0 3px #627bc8)!important}
+.neon-cable .cable-powered{stroke:#687fd0!important;stroke-width:4.5!important;stroke-linecap:round!important;opacity:.92!important;filter:drop-shadow(0 0 4px #00d4ff)!important}
+.neon-stage:not(.powered) .neon-cable .cable-unpowered{opacity:1!important}
+
+
+/* ===== Geometri final: ilustrasi kabel dan steker mengikuti sketsa ===== */
+.neon-scene{position:relative!important;overflow:hidden!important}
+.neon-socket{left:8%!important;top:43%!important;width:76px!important;height:88px!important;z-index:6!important}
+.neon-socket:before{inset:10px!important}
+.neon-socket i{left:calc(50% - 2px)!important;right:auto!important;width:5px!important;height:17px!important}
+.neon-socket i:first-child{top:24px!important}
+.neon-socket i:nth-child(2){top:48px!important}
+.neon-socket b{left:calc(50% - 3px)!important;top:69px!important}
+/* Steker parkir di lantai kiri-bawah, menghadap stopkontak dengan dua pin di sisi kiri. */
+.neon-plug{left:26%!important;top:78%!important;width:54px!important;height:46px!important;z-index:8!important;rotate:0deg!important;transform-origin:center!important}
+.neon-plug:before,.neon-plug:after{left:-13px!important;right:auto!important;width:15px!important;height:5px!important}
+.neon-plug:before{top:9px!important;bottom:auto!important}
+.neon-plug:after{top:auto!important;bottom:9px!important}
+.neon-plug svg{transform:none!important}
+/* Kabel selalu tampak, terhubung ke sisi belakang steker dan berakhir di sisi kiri kartu. */
+.neon-cable{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:3!important;overflow:visible!important;pointer-events:none!important}
+.neon-cable .cable-unpowered{stroke:#6579b8!important;stroke-width:4.5!important;stroke-linecap:round!important;opacity:.72!important;filter:drop-shadow(0 0 3px #6178c7)!important}
+.neon-cable .cable-powered{stroke:#788ce0!important;stroke-width:4.8!important;stroke-linecap:round!important;opacity:1!important;filter:drop-shadow(0 0 5px #00d4ff)!important}
+.neon-cable .electric-flow{stroke:#00efff!important;stroke-width:3!important;stroke-linecap:round!important;stroke-dasharray:3 17!important;opacity:0!important;filter:drop-shadow(0 0 5px #00e5ff) drop-shadow(0 0 11px #00bfff)!important}
+.neon-stage.powered .neon-cable .electric-flow{opacity:1!important;animation:electricFlow .5s linear infinite!important}
+.neon-stage:not(.powered) .neon-cable .electric-flow{opacity:0!important;animation:none!important}
+/* Kartu proporsional: bukan melebar seperti banner dan tidak gepeng. */
+.neon-login-sign{right:5%!important;left:auto!important;top:50%!important;width:clamp(360px,32vw,520px)!important;height:min(590px,78%)!important;max-height:calc(100% - 36px)!important;transform:translateY(-50%) scale(.96)!important;border-radius:10px!important}
+.neon-stage.powered .neon-login-sign{transform:translateY(-50%) scale(1)!important}
+.neon-login-content{padding:clamp(22px,2.2vw,32px)!important}
+.neon-login-content h2{font-size:clamp(32px,2.5vw,40px)!important}
+.neon-form input{height:46px!important;font-size:12px!important}
+.neon-signin{height:46px!important}
+@media(max-width:900px){
+ .neon-socket{left:6%!important;top:40%!important;width:64px!important;height:76px!important}
+ .neon-socket i:first-child{top:19px!important}.neon-socket i:nth-child(2){top:41px!important}.neon-socket b{top:59px!important}
+ .neon-plug{left:25%!important;top:78%!important;width:48px!important;height:42px!important}
+ .neon-plug:before,.neon-plug:after{left:-12px!important;width:14px!important}
+ .neon-login-sign{width:min(54vw,440px)!important;height:min(560px,76%)!important;right:4%!important}
+}
+@media(max-width:640px){
+ .neon-stage{grid-template-rows:19% 81%!important}
+ .neon-socket{left:5%!important;top:37%!important;width:56px!important;height:68px!important}
+ .neon-socket i:first-child{top:17px!important}.neon-socket i:nth-child(2){top:37px!important}.neon-socket b{top:53px!important}
+ .neon-plug{left:24%!important;top:80%!important;width:44px!important;height:38px!important}
+ .neon-login-sign{width:min(76vw,360px)!important;height:min(540px,76%)!important;right:3%!important}
+ .neon-login-content{padding:18px!important}
+}
+
+
+/* ===== FINAL: kabel standby hitam, pendek, dan natural seperti game ===== */
+.neon-cable{z-index:3!important;overflow:visible!important;opacity:1!important}
+.neon-cable .cable-unpowered{
+  stroke:#080b14!important;
+  stroke-width:6px!important;
+  stroke-linecap:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 2px 2px #000b)!important;
+}
+.neon-stage:not(.powered) .neon-cable .cable-unpowered{
+  stroke:#080b14!important;
+  opacity:1!important;
+  filter:drop-shadow(0 2px 2px #000b)!important;
+}
+.neon-cable .cable-powered{
+  stroke:#647cbd!important;
+  stroke-width:5px!important;
+  stroke-linecap:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 0 3px #00bfff88)!important;
+}
+.neon-cable .electric-flow{
+  stroke:#00f1ff!important;
+  stroke-width:2.8px!important;
+  stroke-linecap:round!important;
+  stroke-dasharray:3 14!important;
+  opacity:0!important;
+  filter:drop-shadow(0 0 4px #00e5ff) drop-shadow(0 0 8px #00bfff)!important;
+}
+.neon-stage.powered .neon-cable .electric-flow{
+  opacity:1!important;
+  animation:electricFlow .52s linear infinite!important;
+}
+.neon-stage:not(.powered) .neon-cable .electric-flow{opacity:0!important;animation:none!important}
+.neon-plug{filter:drop-shadow(0 5px 5px #000b)!important}
+.neon-plug:not(.plug-in):not(.plug-dragging){box-shadow:0 5px 10px #0009!important}
+@media(prefers-reduced-motion:reduce){.neon-stage.powered .neon-cable .electric-flow{animation:none!important;opacity:.75!important}}
+
+/* ===== Refinement interaksi hardware: drag, magnetic snap, dan feedback ===== */
+.neon-plug{
+  transition:transform .32s cubic-bezier(.2,.85,.25,1),box-shadow .22s ease,border-color .22s ease,filter .22s ease!important;
+  will-change:transform;
+  cursor:grab;
+}
+.neon-plug.plug-dragging{
+  transition:none!important;
+  cursor:grabbing!important;
+  filter:brightness(1.25) drop-shadow(0 8px 10px #000b)!important;
+}
+.neon-plug.socket-near{
+  border-color:#00e5ff!important;
+  box-shadow:0 0 10px #00e5ff88,0 0 22px #00d4ff55,0 7px 12px #0009!important;
+}
+.neon-stage.socket-ready .neon-socket{
+  border-color:#00e5ff!important;
+  box-shadow:0 0 8px #00e5ff99,0 0 22px #00d4ff66,inset 0 0 16px #00d4ff22!important;
+  animation:socketMagnet .8s ease-in-out infinite alternate;
+}
+@keyframes socketMagnet{
+  from{filter:brightness(1);box-shadow:0 0 7px #00e5ff66,inset 0 0 12px #00d4ff18}
+  to{filter:brightness(1.35);box-shadow:0 0 15px #00e5ffbb,0 0 28px #00d4ff66,inset 0 0 18px #00d4ff33}
+}
+.neon-stage.powered .neon-plug{transition:transform .38s cubic-bezier(.16,1,.3,1),box-shadow .25s ease!important}
+.neon-stage.powered .neon-cable .cable-powered{filter:drop-shadow(0 0 4px #00d4ff88)!important}
+.plug-hint{font-family:'Fira Code',monospace!important;letter-spacing:.1em!important}
+@media(prefers-reduced-motion:reduce){
+  .neon-plug,.neon-stage.socket-ready .neon-socket{transition:none!important;animation:none!important}
+}
+
+/* ===== Coiled spring cable: compact at rest, stretches while dragging ===== */
+.neon-cable .cable-unpowered{
+  stroke:#080b14!important;
+  stroke-width:5px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 2px 2px #000b)!important;
+}
+.neon-cable .cable-powered{
+  stroke:#647cbd!important;
+  stroke-width:4.5px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 0 4px #00d4ff99)!important;
+}
+.neon-cable .cable-anchor{
+  fill:#111a30;
+  stroke:#647cbd;
+  stroke-width:2;
+  filter:drop-shadow(0 1px 2px #000b);
+}
+.neon-stage.powered .neon-cable .cable-anchor{
+  fill:#00dfff;
+  stroke:#bafaff;
+  filter:drop-shadow(0 0 5px #00e5ff);
+}
+.neon-plug.plug-dragging{cursor:grabbing!important}
+
+
+/* ===== Cable coil refinement: rubber jacket, metallic highlight, compact spring ===== */
+.neon-cable .cable-base{
+  fill:none!important;
+  stroke:#10141d!important;
+  stroke-width:7px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 2px 2px #000c)!important;
+}
+.neon-cable .cable-sheen{
+  fill:none!important;
+  stroke:#394252!important;
+  stroke-width:1.5px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:.78!important;
+  pointer-events:none!important;
+}
+.neon-stage.powered .neon-cable .cable-powered{
+  stroke:#26364b!important;
+  stroke-width:7px!important;
+  filter:drop-shadow(0 0 3px #00d4ff66)!important;
+}
+.neon-stage.powered .neon-cable .cable-sheen{
+  stroke:#83b6c9!important;
+  opacity:.82!important;
+}
+.neon-cable .electric-flow{
+  fill:none!important;
+  stroke:#00efff!important;
+  stroke-width:2.1px!important;
+  stroke-linecap:round!important;
+  stroke-dasharray:2 18!important;
+  opacity:0!important;
+  filter:drop-shadow(0 0 4px #00e5ff)!important;
+}
+.neon-stage.powered .neon-cable .electric-flow{
+  opacity:.9!important;
+  animation:electricFlow .55s linear infinite!important;
+}
+.neon-stage:not(.powered) .neon-cable .electric-flow{
+  opacity:0!important;
+  animation:none!important;
+}
+
+
+/* Posisi standby: steker parkir dekat sisi kiri kartu login; kabel pegas tetap pendek. */
+.neon-plug{left:calc(95% - clamp(360px,32vw,520px) - 170px)!important;top:50%!important;}
+@media(max-width:640px){.neon-plug{left:calc(97% - min(76vw,360px) - 115px)!important;top:50%!important;}}
+
+
+/* FINAL REFERENCE POSITION: compact hanging spring, plug at upper-right standby. */
+.neon-plug{left:58.5%!important;top:10%!important;}
+.neon-cable .cable-base{stroke:#090c14!important;stroke-width:6px!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 2px 2px #000c)!important}
+.neon-cable .cable-sheen{stroke:#303744!important;stroke-width:1.15px!important;opacity:.52!important}
+.neon-cable .cable-unpowered{stroke:#090c14!important;opacity:1!important}
+.neon-stage:not(.powered) .neon-cable .electric-flow{opacity:0!important}
+@media(max-width:640px){.neon-plug{left:58%!important;top:12%!important}}
+
+/* ===== VISUAL POLISH: NATURAL RUBBER CABLE + CLEAN LOGIN PANEL ===== */
+.neon-cable .cable-base{
+  stroke:#090c12!important;
+  stroke-width:9px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:1!important;
+  filter:drop-shadow(0 2px 2px #000d) drop-shadow(0 0 1px #252c38)!important;
+}
+.neon-cable .cable-sheen{
+  stroke:#566071!important;
+  stroke-width:2px!important;
+  stroke-linecap:round!important;
+  stroke-linejoin:round!important;
+  opacity:.68!important;
+  filter:none!important;
+}
+.neon-stage.powered .neon-cable .cable-base{
+  stroke:#101722!important;
+  stroke-width:9px!important;
+  filter:drop-shadow(0 2px 3px #000c) drop-shadow(0 0 3px #00b9d855)!important;
+}
+.neon-stage.powered .neon-cable .cable-sheen{
+  stroke:#71879a!important;
+  stroke-width:2px!important;
+  opacity:.78!important;
+}
+.neon-cable .electric-flow{
+  stroke:#00eaff!important;
+  stroke-width:2.2px!important;
+  stroke-linecap:round!important;
+  stroke-dasharray:2 20!important;
+  filter:drop-shadow(0 0 4px #00dfff)!important;
+}
+.neon-stage.powered .neon-cable .electric-flow{
+  opacity:.78!important;
+  animation:electricFlow .7s linear infinite!important;
+}
+
+/* Login card: precise geometry, layered glass surface, controlled neon edges */
+.neon-login-sign{
+  box-sizing:border-box!important;
+  border:1px solid #25dfff!important;
+  border-radius:13px!important;
+  background:
+    linear-gradient(145deg,rgba(12,25,66,.98),rgba(5,13,43,.99) 58%,rgba(8,15,48,.99))!important;
+  box-shadow:
+    0 0 0 1px rgba(0,220,255,.12),
+    0 0 12px rgba(0,220,255,.55),
+    0 0 32px rgba(0,190,255,.20),
+    0 18px 48px rgba(0,0,0,.42),
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 0 30px rgba(0,190,255,.07)!important;
+}
+.neon-login-sign:before{
+  left:12px!important;
+  right:12px!important;
+  top:0!important;
+  height:2px!important;
+  border-radius:20px!important;
+  background:linear-gradient(90deg,transparent,#dfffff 18%,#00e5ff 50%,#dfffff 82%,transparent)!important;
+  box-shadow:0 0 8px #00e5ff,0 0 18px #00d4ff!important;
+}
+.neon-login-sign:after{
+  left:14px!important;
+  right:14px!important;
+  bottom:0!important;
+  height:2px!important;
+  border-radius:20px!important;
+  background:linear-gradient(90deg,transparent,#ff2bd6 20%,#fff 50%,#00dfff 80%,transparent)!important;
+  box-shadow:0 0 9px #ff2bd6,0 0 17px #00dfff!important;
+}
+.neon-login-content{
+  box-sizing:border-box!important;
+  width:100%!important;
+  padding:clamp(22px,2.2vw,32px)!important;
+}
+.neon-open{
+  border-radius:4px!important;
+  padding:4px 9px!important;
+  line-height:1.2!important;
+  background:rgba(255,43,214,.07)!important;
+}
+.neon-login-content h2{
+  line-height:1!important;
+  letter-spacing:.045em!important;
+  margin:0 0 7px!important;
+  text-shadow:0 0 5px #00e5ff,0 0 13px #00d4ff99!important;
+}
+.neon-subtitle{
+  line-height:1.5!important;
+  margin:0 0 23px!important;
+  letter-spacing:.2em!important;
+}
+.neon-form{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:13px!important;
+}
+.neon-form label{
+  display:block!important;
+  margin:0!important;
+  line-height:1.35!important;
+  letter-spacing:.15em!important;
+}
+.neon-form input{
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:44px!important;
+  margin-top:7px!important;
+  padding:0 13px!important;
+  border:1px solid rgba(0,220,255,.48)!important;
+  border-radius:6px!important;
+  background:linear-gradient(180deg,#050b25,#080f2d)!important;
+  box-shadow:inset 0 1px 5px rgba(0,0,0,.38)!important;
+  font-size:12px!important;
+  letter-spacing:0!important;
+}
+.neon-form input:hover:not(:disabled){
+  border-color:rgba(0,229,255,.75)!important;
+}
+.neon-form input:focus{
+  border-color:#00e5ff!important;
+  box-shadow:0 0 0 2px rgba(0,229,255,.10),0 0 12px rgba(0,212,255,.22),inset 0 1px 5px #0006!important;
+}
+.neon-password button{
+  top:17px!important;
+  right:6px!important;
+  width:28px!important;
+  height:28px!important;
+  border-radius:5px!important;
+}
+.neon-password button:hover{
+  color:#d8fbff!important;
+  background:rgba(0,229,255,.08)!important;
+}
+.neon-signin{
+  box-sizing:border-box!important;
+  height:46px!important;
+  margin-top:3px!important;
+  border-radius:6px!important;
+  background:linear-gradient(180deg,rgba(0,221,255,.12),rgba(0,130,220,.08))!important;
+  box-shadow:0 0 0 1px rgba(0,229,255,.08),0 4px 14px rgba(0,190,255,.10)!important;
+  letter-spacing:.19em!important;
+}
+.neon-signin:hover:not(:disabled){
+  background:linear-gradient(180deg,rgba(0,221,255,.24),rgba(0,130,220,.14))!important;
+  box-shadow:0 0 0 1px rgba(0,229,255,.2),0 0 18px rgba(0,212,255,.30)!important;
+}
+.neon-form-footer{
+  margin-top:17px!important;
+  line-height:1.5!important;
+  letter-spacing:.11em!important;
+}
+.neon-led{
+  right:14px!important;
+  top:14px!important;
+  width:7px!important;
+  height:7px!important;
+  box-shadow:0 0 7px #4dffbd,0 0 14px #4dffbd!important;
+}
+.neon-error{
+  padding:8px 10px!important;
+  border:1px solid rgba(255,105,145,.25)!important;
+  border-radius:6px!important;
+  background:rgba(255,60,110,.08)!important;
+}
+@media(max-width:900px){
+  .neon-login-sign{width:min(48vw,420px)!important;right:4%!important}
+}
+@media(max-width:640px){
+  .neon-login-sign{width:min(78vw,360px)!important;right:3%!important;border-radius:12px!important}
+  .neon-login-content{padding:19px!important}
+  .neon-subtitle{margin-bottom:16px!important}
+  .neon-form{gap:10px!important}
+  .neon-form input{height:40px!important}
+  .neon-signin{height:42px!important}
+}
+@media(max-height:720px) and (min-width:641px){
+  .neon-login-sign{height:min(560px,88%)!important}
+  .neon-login-content{padding:16px 22px!important}
+  .neon-subtitle{margin-bottom:12px!important}
+  .neon-form{gap:8px!important}
+  .neon-form input{height:38px!important}
+  .neon-signin{height:40px!important}
+  .neon-form-footer{margin-top:10px!important}
+}
+
+
+/* Connection indicator: reflect the actual plug state after logout and on fresh login. */
+.cyber-portal-mark small span.status-disconnected{color:#ff718d!important;text-shadow:0 0 7px #ff426b88!important;}
+.cyber-portal-mark small span.status-connected{color:#57ffd1!important;text-shadow:0 0 9px #57ffd1!important;}
+.neon-stage:not(.powered) .neon-socket{border-color:#65558d!important;box-shadow:inset 0 0 15px #000b,0 5px 14px #0008!important;}
+.neon-stage:not(.powered) .neon-led{background:#68738b!important;box-shadow:0 0 5px #68738b66!important;}
+.neon-stage:not(.powered) .neon-login-sign{pointer-events:none!important;}
+
+
+/* CYBERPUNK BOOT INTRO — centered responsive brand reveal */
+.cyber-intro{
+  position:fixed;inset:0;z-index:99999;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:100svh;padding:24px;
+  background:radial-gradient(ellipse at 50% 46%,rgba(16,43,91,.72) 0%,rgba(12,12,43,.96) 42%,#050713 100%);
+  color:#e8fcff;opacity:1;visibility:visible;
+  transition:opacity .58s ease,visibility .58s ease;
+}
+.cyber-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.cyber-intro-grid{
+  position:absolute;inset:0;z-index:-2;opacity:.25;
+  background-image:linear-gradient(rgba(0,211,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,211,255,.16) 1px,transparent 1px);
+  background-size:clamp(28px,4vw,54px) clamp(28px,4vw,54px);
+  mask-image:radial-gradient(ellipse at center,#000 5%,transparent 78%);
+}
+.cyber-intro:before,.cyber-intro:after{
+  content:"";position:absolute;z-index:-1;width:min(76vw,760px);aspect-ratio:1;border:1px solid rgba(0,220,255,.10);border-radius:50%;
+  box-shadow:0 0 70px rgba(0,202,255,.07),inset 0 0 70px rgba(0,202,255,.04);
+}
+.cyber-intro:after{width:min(58vw,570px);border-color:rgba(255,43,214,.12);transform:rotate(38deg) scaleY(.45)}
+.cyber-intro-scan{
+  position:absolute;left:0;right:0;top:-20%;height:2px;opacity:.7;
+  background:linear-gradient(90deg,transparent,#00eaff 35%,#fff 50%,#ff35d8 65%,transparent);
+  box-shadow:0 0 16px #00dfff,0 0 34px #00dfff;
+  animation:introScan 2.1s ease-in-out both;
+}
+.cyber-intro-emblem{
+  position:relative;width:clamp(76px,10vw,112px);height:clamp(76px,10vw,112px);
+  display:grid;place-items:center;margin-bottom:clamp(22px,3vh,34px);
+  filter:drop-shadow(0 0 18px rgba(0,225,255,.28));
+  animation:introEmblemIn .8s cubic-bezier(.16,1,.3,1) both;
+}
+.intro-orbit{position:absolute;inset:8%;border:1px solid rgba(0,225,255,.65);border-radius:50%;transform:rotate(-32deg) scaleY(.43)}
+.intro-orbit-a{animation:introOrbit 5s linear infinite}
+.intro-orbit-b{inset:0 12%;border-color:rgba(255,43,214,.58);transform:rotate(58deg) scaleY(.42);animation:introOrbitReverse 6s linear infinite}
+.intro-orbit-c{inset:19%;border-style:dashed;border-color:rgba(0,225,255,.3);transform:rotate(0) scaleY(.8);animation:introOrbit 12s linear infinite}
+.intro-diamond{
+  position:relative;width:42%;aspect-ratio:1;display:grid;place-items:center;
+  border:1.5px solid #00eaff;border-radius:9px;transform:rotate(45deg);
+  background:linear-gradient(145deg,rgba(0,229,255,.18),rgba(9,15,44,.9));
+  box-shadow:0 0 10px #00dfff,0 0 28px rgba(0,220,255,.45),inset 0 0 13px rgba(0,220,255,.22);
+  animation:introCorePulse 2s ease-in-out infinite;
+}
+.intro-diamond i{width:25%;aspect-ratio:1;border-radius:50%;background:#b9fbff;box-shadow:0 0 8px #00eaff,0 0 20px #00eaff}
+.intro-signal{position:absolute;width:5px;height:5px;border-radius:50%;background:#ff42dc;box-shadow:0 0 10px #ff42dc,0 0 20px #ff42dc}
+.intro-signal-one{top:12%;right:12%}.intro-signal-two{bottom:12%;left:12%;background:#00eaff;box-shadow:0 0 10px #00eaff,0 0 20px #00eaff}
+.cyber-intro-wordmark{
+  max-width:100%;overflow:visible;text-align:center;
+  font-family:inherit;font-size:clamp(21px,4.2vw,43px);font-weight:900;letter-spacing:clamp(.12em,1vw,.24em);
+  line-height:1.25;text-shadow:0 0 7px rgba(224,253,255,.9),0 0 19px rgba(0,220,255,.85),0 0 38px rgba(0,220,255,.42);
+  animation:introWordReveal .9s .16s cubic-bezier(.16,1,.3,1) both;
+}
+.cyber-intro-wordmark em{font-style:normal;color:#ff39d9;text-shadow:0 0 9px #ff39d9,0 0 24px #ff39d9;letter-spacing:.08em}
+.cyber-intro-caption{
+  display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;
+  margin-top:13px;color:#8fa8d5;font-size:clamp(8px,1.1vw,10px);font-weight:800;letter-spacing:.28em;text-align:center;
+  animation:introCaptionIn .7s .45s ease both;
+}
+.cyber-intro-caption i{width:4px;height:4px;border-radius:50%;background:#54ffd1;box-shadow:0 0 8px #54ffd1}
+.cyber-intro-progress{position:relative;width:min(190px,48vw);height:2px;margin-top:clamp(24px,4vh,36px);overflow:hidden;background:rgba(94,130,180,.2);border-radius:99px}
+.cyber-intro-progress i{display:block;width:38%;height:100%;border-radius:99px;background:linear-gradient(90deg,#00eaff,#fff,#ff39d9);box-shadow:0 0 10px #00eaff;animation:introProgress 1.35s cubic-bezier(.65,0,.35,1) both}
+@keyframes introScan{0%{transform:translateY(0);opacity:0}15%{opacity:.8}100%{transform:translateY(120svh);opacity:0}}
+@keyframes introOrbit{to{transform:rotate(328deg) scaleY(.43)}}
+@keyframes introOrbitReverse{to{transform:rotate(-302deg) scaleY(.42)}}
+@keyframes introCorePulse{0%,100%{filter:brightness(.9);box-shadow:0 0 10px #00dfff,0 0 28px rgba(0,220,255,.35),inset 0 0 13px rgba(0,220,255,.2)}50%{filter:brightness(1.35);box-shadow:0 0 16px #00dfff,0 0 38px rgba(0,220,255,.65),inset 0 0 18px rgba(0,220,255,.35)}}
+@keyframes introEmblemIn{from{opacity:0;transform:scale(.45) rotate(-24deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes introWordReveal{from{opacity:0;transform:translateY(16px);filter:blur(9px);letter-spacing:.42em}to{opacity:1;transform:translateY(0);filter:blur(0);letter-spacing:clamp(.12em,1vw,.24em)}}
+@keyframes introCaptionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes introProgress{from{transform:translateX(-110%)}to{transform:translateX(270%)}}
+@media(max-width:480px){
+  .cyber-intro{padding:18px}
+  .cyber-intro-wordmark{font-size:clamp(18px,5.4vw,25px);letter-spacing:.11em}
+  .cyber-intro-caption{letter-spacing:.18em;gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cyber-intro,.cyber-intro *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* ===== RESPONSIVE SYSTEM-WIDE LOGIN SCENE ===== */
+.neon-login-page,.neon-stage,.neon-wall,.neon-scene,.neon-login-sign,
+.neon-login-content,.neon-form,.neon-form label,.neon-form input,.neon-signin{
+  box-sizing:border-box;
+}
+.neon-login-page{
+  width:100%;width:100vw;min-width:0;
+  min-height:100svh;min-height:100dvh;
+  padding:0!important;margin:0!important;gap:0!important;
+  overflow:hidden!important;
+}
+.neon-stage{
+  width:100%!important;max-width:none!important;
+  height:100svh!important;height:100dvh!important;
+  min-height:0!important;aspect-ratio:auto!important;
+  border:0!important;border-radius:0!important;
+  grid-template-rows:24% minmax(0,76%)!important;
+}
+.neon-wall,.neon-scene{min-width:0;min-height:0}
+.neon-login-sign{
+  left:auto!important;right:4%!important;top:50%!important;
+  width:clamp(360px,32vw,480px)!important;
+  height:min(560px,82%)!important;max-height:calc(100% - 28px)!important;
+  transform:translateY(-50%) scale(.94)!important;
+  overflow-y:auto!important;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.35) transparent;
+}
+.neon-stage.powered .neon-login-sign,
+.neon-stage.card-on .neon-login-sign{
+  transform:translateY(-50%) scale(1)!important;
+}
+.neon-login-content{width:100%;min-width:0;padding:clamp(20px,2.2vw,30px)!important}
+.neon-form{width:100%;min-width:0}
+.neon-form label{min-width:0}
+.neon-form input{min-width:0;max-width:100%;font-size:clamp(11px,.9vw,13px)!important}
+.neon-password{min-width:0}
+.neon-password input{padding-right:42px!important}
+.neon-password button{top:50%!important;right:7px!important;transform:translateY(-50%)}
+.neon-signin{min-height:42px}
+.cyber-portal-mark{padding-inline:clamp(12px,3vw,36px)}
+.cyber-portal-mark b{font-size:clamp(26px,3.1vw,44px);letter-spacing:clamp(.08em,.5vw,.16em)}
+.cyber-portal-mark small{max-width:100%;font-size:clamp(6px,.65vw,8px);line-height:1.7;letter-spacing:clamp(.12em,.25vw,.28em)}
+.neon-tube{width:clamp(9px,1.2vw,17px)}
+.neon-socket{width:clamp(58px,5.2vw,76px);height:clamp(68px,6.2vw,88px)}
+.neon-plug{width:clamp(42px,3.5vw,50px);height:clamp(38px,3.2vw,44px);touch-action:none}
+.power-label,.plug-hint{font-size:clamp(7px,.65vw,9px)}
+.scene-footnote{max-width:80%;font-size:clamp(6px,.55vw,8px);line-height:1.5}
+.cyber-intro{width:100%;min-width:0;min-height:100svh;min-height:100dvh;padding:clamp(16px,4vw,40px)}
+.cyber-intro-wordmark{width:100%;font-size:clamp(20px,4.2vw,44px);letter-spacing:clamp(.07em,.8vw,.24em)}
+.cyber-intro-caption{max-width:90vw;font-size:clamp(7px,.8vw,10px);letter-spacing:clamp(.12em,.35vw,.28em)}
+.neon-page-footer{display:none!important}
+
+/* Tablets and compact laptops */
+@media (min-width:641px) and (max-width:900px){
+  .neon-stage{grid-template-rows:23% minmax(0,77%)!important}
+  .cyber-portal-mark b{font-size:clamp(24px,4vw,36px);letter-spacing:.11em}
+  .cyber-portal-mark small{font-size:7px;letter-spacing:.16em}
+  .neon-login-sign{
+    width:min(44vw,420px)!important;
+    height:min(540px,84%)!important;
+    right:4%!important;
+  }
+  .neon-login-content{padding:clamp(17px,2.4vw,24px)!important}
+  .neon-login-content h2{font-size:clamp(25px,3.2vw,31px)!important}
+  .neon-form input{height:42px!important}
+  .neon-socket{left:5%}
+  .neon-plug{left:58.5%!important}
+}
+
+/* Phones: full-screen scene, centered login card, no clipped controls */
+@media (max-width:640px){
+  .neon-login-page{padding:0!important}
+  .neon-stage{grid-template-rows:22% minmax(0,78%)!important}
+  .cyber-portal-mark{gap:clamp(7px,1.5vh,12px)}
+  .cyber-portal-mark b{
+    max-width:100%;font-size:clamp(18px,5.5vw,32px);
+    letter-spacing:.085em;line-height:1.05;white-space:nowrap;
+  }
+  .cyber-core{width:clamp(23px,7vw,34px);height:clamp(23px,7vw,34px);border-radius:7px}
+  .cyber-orbit{width:clamp(105px,35vw,150px);height:clamp(40px,13vw,55px)}
+  .orbit-two{width:clamp(135px,44vw,190px);height:clamp(50px,18vw,70px)}
+  .cyber-portal-mark small{font-size:clamp(5px,1.45vw,7px);letter-spacing:.1em;line-height:1.7}
+  .neon-tube{right:5%;top:12%;height:68%;width:9px}
+  .neon-wall-caption{font-size:clamp(5px,1.4vw,7px);letter-spacing:.12em;padding-inline:12px}
+  .neon-socket{left:5%!important;top:35%!important;width:58px;height:68px}
+  .neon-socket i:first-child{left:20px}
+  .neon-socket i:nth-child(2){right:20px}
+  .neon-socket b{left:25px}
+  .neon-plug{left:58%!important;top:12%!important;width:42px;height:38px}
+  .neon-plug:before,.neon-plug:after{right:-10px!important;width:12px!important}
+  .neon-login-sign{
+    left:50%!important;right:auto!important;top:50%!important;
+    width:min(88vw,380px)!important;
+    height:min(430px,86%)!important;
+    max-height:calc(100% - 18px)!important;
+    border-radius:12px!important;
+    transform:translate(-50%,-50%) scale(.94)!important;
+  }
+  .neon-stage.powered .neon-login-sign,
+  .neon-stage.card-on .neon-login-sign{
+    transform:translate(-50%,-50%) scale(1)!important;
+  }
+  .neon-login-content{padding:clamp(17px,5vw,24px)!important}
+  .neon-open{margin-bottom:8px}
+  .neon-login-content h2{font-size:clamp(25px,7vw,31px)!important}
+  .neon-subtitle{font-size:7px;margin-bottom:15px!important}
+  .neon-form{gap:11px!important}
+  .neon-form label{font-size:8px!important}
+  .neon-form input{height:42px!important;font-size:12px!important}
+  .neon-password button{width:30px!important;height:30px!important}
+  .neon-signin{height:44px!important;min-height:44px;font-size:10px!important}
+  .neon-form-footer{font-size:6px!important;margin-top:13px!important}
+  .neon-error{font-size:8px;line-height:1.4}
+  .plug-hint{left:5%;bottom:6%;max-width:48%;font-size:6px;line-height:1.5}
+  .scene-footnote{left:5%;bottom:2%;max-width:88%;font-size:6px}
+  .cyber-intro-emblem{width:clamp(70px,20vw,100px);height:clamp(70px,20vw,100px)}
+  .cyber-intro-wordmark{font-size:clamp(18px,5.4vw,27px);letter-spacing:.09em}
+  .cyber-intro-caption{font-size:7px;letter-spacing:.13em;gap:7px}
+  .cyber-intro-progress{width:min(48vw,180px)}
+}
+
+/* Very small phones */
+@media (max-width:360px){
+  .cyber-portal-mark b{font-size:17px;letter-spacing:.045em}
+  .cyber-portal-mark small{font-size:5px;letter-spacing:.06em}
+  .neon-login-sign{width:92vw!important}
+  .neon-login-content{padding:15px!important}
+  .neon-form{gap:9px!important}
+  .neon-form input{height:39px!important}
+  .neon-signin{height:41px!important;min-height:41px}
+  .neon-socket{width:52px;height:62px}
+  .neon-socket i:first-child{left:17px}
+  .neon-socket i:nth-child(2){right:17px}
+  .neon-socket b{left:22px}
+}
+
+/* Landscape phones and short-height screens */
+@media (max-height:600px){
+  .neon-stage{grid-template-rows:20% minmax(0,80%)!important}
+  .neon-login-sign{height:92%!important;max-height:calc(100% - 10px)!important}
+  .neon-login-content{padding:12px 18px!important}
+  .neon-login-content h2{font-size:23px!important;margin-bottom:4px!important}
+  .neon-subtitle{margin-bottom:8px!important}
+  .neon-form{gap:7px!important}
+  .neon-form input{height:34px!important;margin-top:4px!important}
+  .neon-signin{height:36px!important;min-height:36px}
+  .neon-form-footer{margin-top:8px!important}
+  .neon-tube{height:62%}
+  .scene-footnote{bottom:1.5%}
+}
+@media (max-width:640px) and (max-height:520px){
+  .neon-login-sign{width:min(72vw,390px)!important;height:94%!important}
+  .neon-login-content{padding:10px 16px!important}
+  .neon-form input{height:32px!important}
+  .neon-signin{height:34px!important;min-height:34px}
+  .cyber-portal-mark{gap:4px}
+  .cyber-core{width:20px;height:20px}
+  .neon-wall-caption{display:none}
+}
+
+/* Prevent horizontal overflow and honor motion preferences on every breakpoint */
+html,body{max-width:100%;overflow-x:hidden!important}
+.neon-login-page *{max-width:100%}
+@media(prefers-reduced-motion:reduce){
+  .cyber-intro,.cyber-intro *,.neon-stage *,.neon-stage *:before,.neon-stage *:after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}

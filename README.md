@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portal Transparansi Klaim — UPTD Puskesmas Senayang
 
-## Getting Started
+Aplikasi internal untuk pencatatan, pengajuan, verifikasi, dan transparansi klaim aktivitas petugas. Aplikasi ini **bukan** sistem penggajian atau pembayaran honorarium.
 
-First, run the development server:
+## Stack
+- Next.js App Router + TypeScript
+- Tailwind CSS
+- Supabase Auth, PostgreSQL, Row Level Security (RLS), dan private Storage
+- Lucide icons
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Modul yang tersedia
+- Login email dan kata sandi
+- Dashboard sesuai hak akses
+- Master data pegawai, periode klaim, aktivitas, dan jenis shift
+- Pengajuan klaim kontribusi dengan bukti pendukung
+- Pencatatan shift dan episode pelayanan
+- Verifikasi, penolakan dengan alasan, dan stempel waktu/verifikator
+- Transparansi riwayat klaim
+- Pengelolaan role dan penautan akun ke data pegawai (admin)
+- Audit trail perubahan data
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Role
+- `super_admin`: kontrol tertinggi, role dan status akun
+- `admin`: master data, periode, akun, dan operasional
+- `verifier`: verifikasi klaim dan shift
+- `leadership`: pemantauan dan rekap
+- `employee`: pengajuan dan pemantauan klaim sendiri
+- Role `treasurer` tersisa sebagai nilai legacy pada beberapa kebijakan lama, tetapi modul pembayaran tidak tersedia.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Menjalankan lokal
+1. Pastikan Node.js 20.9+ tersedia.
+2. Isi `.env.local` menggunakan Supabase URL dan publishable key.
+3. Jalankan `npm install`.
+4. Jalankan `npm run dev`, lalu buka http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Keamanan
+- RLS aktif pada seluruh tabel publik.
+- Fungsi otorisasi dan pencarian employee ID berada pada schema privat.
+- Bukti klaim disimpan pada bucket privat dengan kebijakan akses berbasis pemilik/role.
+- Poin snapshot klaim ditetapkan ulang di database dari master aktivitas saat pengajuan.
+- Klaim hanya dapat diajukan pada periode berstatus `open`.
+- Perubahan status verifikasi mencatat pengguna dan waktu secara otomatis.
+- Perubahan klaim dan master data dicatat di `audit_logs`.
+- Akses ke tabel kalkulasi remunerasi, item remunerasi, transaksi nonkapitasi, dan approval legacy telah dicabut dari role authenticated.
 
-## Learn More
+## Status operasional
+- Database dan skema sudah disiapkan; belum ada data pegawai, akun Auth, periode, master aktivitas, atau klaim produksi.
+- Akun Super Admin pertama belum diprovisikan. Buat pengguna melalui Supabase Auth, kemudian jalankan skrip `supabase/bootstrap-first-super-admin.sql` setelah mengganti placeholder email dengan alamat yang tepat.
+- Setelah akun dibuat, admin harus menautkan profil ke satu data pegawai melalui menu Manajemen Pengguna.
+- Pengujian akses lintas-role secara end-to-end menunggu akun uji nyata per role. Jangan gunakan data pegawai fiktif pada produksi.
+- Migration SQL lokal merekam perubahan keamanan/workflow; CLI Supabase belum terpasang pada PC ini sehingga status migration history belum disinkronkan dengan project remote.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Prinsip
+- Tidak menghitung gaji, honorarium, atau pembayaran.
+- Tidak mengubah poin secara diam-diam; perubahan master dan verifikasi tercatat.
+- Jangan pernah memasukkan service_role key ke browser atau repository.
+- File `.env.local` tidak boleh di-commit.
