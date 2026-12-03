@@ -1432,3 +1432,56 @@ button:focus-visible,a:focus-visible{outline:3px solid #6ee7b7!important;outline
 @media (max-width: 760px) {
   .content .panel > .table-wrap table { min-width: 760px; }
 }
+
+/* JADWAL & SHIFT — balanced full-width table, no unused panel area */
+.shift-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 18px 18px !important;
+  border: 0 !important;
+  border-radius: 0 0 18px 18px !important;
+  background: transparent !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+  max-height: min(62vh, 620px) !important;
+}
+.shift-table {
+  width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  font-size: 12px !important;
+}
+.shift-table th,
+.shift-table td {
+  padding: 14px 13px !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  vertical-align: middle !important;
+  line-height: 1.5 !important;
+}
+.shift-table th { font-size: 10px !important; letter-spacing: .045em !important; }
+.shift-table th:nth-child(1) { width: 13%; }
+.shift-table th:nth-child(2) { width: 21%; }
+.shift-table th:nth-child(3) { width: 15%; }
+.shift-table th:nth-child(4) { width: 16%; }
+.shift-table th:nth-child(5) { width: 11%; }
+.shift-table th:nth-child(6) { width: 13%; }
+.shift-table th:nth-child(7) { width: 11%; }
+.shift-table td:nth-child(2) b { font-weight: 750; color: #234b3e; }
+.shift-table td .tag { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.shift-table .empty-cell { padding: 0 !important; background: transparent !important; }
+.shift-table .empty-state.compact {
+  min-height: 150px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 0 14px 14px !important;
+  background: linear-gradient(180deg, #f7fcf9 0%, #ffffff 100%) !important;
+}
+@media (max-width: 900px) {
+  .shift-table-wrap { padding: 0 12px 12px !important; }
+  .shift-table { min-width: 760px !important; table-layout: fixed !important; }
+}
