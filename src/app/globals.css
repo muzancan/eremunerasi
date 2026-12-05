@@ -3260,3 +3260,30 @@ html body .app-shell .main-area .content table a{font-size:13px!important;font-w
 .remu-dashboard .remu-eyebrow,.remu-dashboard .remu-heading>div>span,.remu-dashboard .remu-panel-head>div>span{font-size:11px!important;letter-spacing:.12em!important;font-weight:800!important}
 .remu-dashboard button:focus-visible,.remu-dashboard select:focus-visible,.remu-dashboard input:focus-visible{outline:3px solid #168b78!important;outline-offset:2px!important}
 @media(max-width:700px){.remu-dashboard{font-size:14px!important}.remu-dashboard table{min-width:760px}.remu-dashboard table tbody td{font-size:13px!important;padding:11px 10px!important}}
+
+/* Dashboard period status: high-contrast, readable and consistently aligned */
+.dashboard-period-panel .table-wrap table{table-layout:fixed;min-width:640px}
+.dashboard-period-panel .table-wrap th:nth-child(1),
+.dashboard-period-panel .table-wrap td:nth-child(1){width:12%}
+.dashboard-period-panel .table-wrap th:nth-child(2),
+.dashboard-period-panel .table-wrap td:nth-child(2){width:12%}
+.dashboard-period-panel .table-wrap th:nth-child(3),
+.dashboard-period-panel .table-wrap td:nth-child(3),
+.dashboard-period-panel .table-wrap th:nth-child(4),
+.dashboard-period-panel .table-wrap td:nth-child(4){width:22%}
+.dashboard-period-panel .table-wrap th:nth-child(5),
+.dashboard-period-panel .table-wrap td:nth-child(5){width:22%;text-align:center}
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ min-width:92px;min-height:30px;padding:6px 12px!important;
+ border:1px solid transparent!important;border-radius:999px!important;
+ font-size:11px!important;font-weight:800!important;line-height:1.2!important;
+ letter-spacing:.02em!important;text-transform:none!important;white-space:nowrap!important;
+ opacity:1!important;visibility:visible!important;
+}
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag.open{background:#d1fae5!important;color:#065f46!important;border-color:#6ee7b7!important}
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag.draft{background:#fef3c7!important;color:#92400e!important;border-color:#fcd34d!important}
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag.verification{background:#e0e7ff!important;color:#3730a3!important;border-color:#a5b4fc!important}
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag.locked,
+.dashboard-period-panel .table-wrap td:nth-child(5) .tag.archived{background:#e2e8f0!important;color:#334155!important;border-color:#cbd5e1!important}
+@media(max-width:760px){.dashboard-period-panel .table-wrap{overflow-x:auto}.dashboard-period-panel .table-wrap table{min-width:620px}}
