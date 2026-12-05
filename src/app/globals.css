@@ -1958,3 +1958,122 @@ button.primary-btn:hover,.primary-btn:hover,.login-submit:hover,.period-auth-con
   .sidebar .nav-list{justify-content:flex-start!important}
   .sidebar .sidebar-bottom{display:none!important}
 }
+
+/* NAVIGATION REBUILD v2 — single coherent responsive layout */
+@media (min-width: 701px) {
+  .app-shell > .sidebar,
+  main.app-shell > aside.sidebar {
+    box-sizing:border-box!important;
+    display:grid!important;
+    grid-template-columns:minmax(185px,220px) minmax(0,1fr) auto!important;
+    grid-template-rows:62px!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    column-gap:clamp(12px,1.8vw,30px)!important;
+    row-gap:0!important;
+    width:100%!important;min-width:0!important;max-width:none!important;
+    height:auto!important;min-height:62px!important;max-height:none!important;
+    padding:0 clamp(18px,3.1vw,58px)!important;margin:0!important;
+    position:sticky!important;top:0!important;z-index:100!important;
+    overflow:visible!important;flex:none!important;
+    background:#191919!important;border:0!important;border-bottom:1px solid #383838!important;
+    border-radius:0!important;box-shadow:0 3px 14px rgba(0,0,0,.22)!important;
+  }
+  .sidebar>.brand {
+    grid-column:1!important;grid-row:1!important;
+    display:flex!important;align-items:center!important;gap:12px!important;
+    min-width:0!important;padding:0!important;margin:0!important;
+  }
+  .sidebar .brand-mark {
+    width:40px!important;height:40px!important;flex:0 0 40px!important;
+    border-radius:11px!important;background:#d9f99d!important;color:#183c2d!important;
+  }
+  .sidebar .brand-name {color:#fff!important;font-size:15px!important;font-weight:800!important}
+  .sidebar .brand-sub {color:#8b9b91!important;font-size:8px!important;letter-spacing:1.35px!important}
+  .sidebar>.nav-caption,.sidebar>.nav-reveal-toggle {display:none!important}
+  .sidebar>.nav-list {
+    grid-column:2!important;grid-row:1!important;
+    display:flex!important;align-items:center!important;justify-content:flex-start!important;
+    flex-flow:row nowrap!important;gap:5px!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:100%!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0 2px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    background:transparent!important;border:0!important;border-radius:0!important;
+    box-shadow:none!important;scrollbar-width:none!important;
+  }
+  .sidebar>.nav-list::-webkit-scrollbar {display:none!important}
+  .sidebar .nav-item {
+    box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;
+    justify-content:center!important;flex:0 0 auto!important;gap:7px!important;
+    width:auto!important;min-width:0!important;height:36px!important;min-height:36px!important;
+    margin:0!important;padding:0 10px!important;white-space:nowrap!important;
+    background:transparent!important;border:1px solid transparent!important;
+    border-radius:7px!important;color:#c6c6c6!important;
+    font-size:10px!important;font-weight:650!important;line-height:1!important;
+    box-shadow:none!important;transform:none!important;
+  }
+  .sidebar .nav-item svg {width:15px!important;height:15px!important;color:#999!important;flex:0 0 auto!important}
+  .sidebar .nav-item:hover {background:#303030!important;color:#fff!important;border-color:#3e3e3e!important}
+  .sidebar .nav-item.active {background:#343434!important;color:#fff!important;border-color:#555!important;box-shadow:inset 0 -2px #e50914!important}
+  .sidebar .nav-item.active svg {color:#fff!important}
+  .sidebar .nav-item small {display:inline-grid!important;place-items:center!important;min-width:17px!important;height:17px!important;padding:0 4px!important;border-radius:99px!important;background:#e50914!important;color:#fff!important;font-size:9px!important}
+  .sidebar>.sidebar-bottom {
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;align-items:center!important;justify-content:flex-end!important;
+    gap:9px!important;width:auto!important;min-width:max-content!important;
+    height:auto!important;margin:0!important;padding:0!important;
+    border:0!important;background:transparent!important;
+  }
+  .sidebar .sidebar-bottom .help-card {display:none!important}
+  .sidebar .sidebar-foot {display:none!important}
+  .sidebar .sidebar-bottom>.nav-item {
+    display:inline-flex!important;width:auto!important;height:35px!important;min-height:35px!important;
+    padding:0 11px!important;background:#292929!important;border:1px solid #454545!important;
+    border-radius:7px!important;color:#eee!important;font-size:10px!important;
+  }
+  .sidebar .sidebar-bottom>.nav-item svg {color:#eee!important}
+  .sidebar.nav-collapsed,.sidebar.nav-expanded {width:100%!important;flex-basis:auto!important}
+  .main-area {display:block!important;width:100%!important;min-width:0!important;max-width:100%!important}
+  .topbar {height:50px!important;min-height:50px!important;padding:0 clamp(18px,3.1vw,58px)!important;background:#232323!important;border:0!important}
+}
+@media (max-width:1100px) and (min-width:701px) {
+  .app-shell>.sidebar,main.app-shell>aside.sidebar {
+    grid-template-columns:160px minmax(0,1fr) auto!important;
+    column-gap:10px!important;padding:0 16px!important;
+  }
+  .sidebar .nav-item {padding:0 8px!important;font-size:9px!important;gap:5px!important}
+  .sidebar .nav-item svg {width:14px!important;height:14px!important}
+}
+@media (max-width:700px) {
+  .app-shell>.sidebar,main.app-shell>aside.sidebar {
+    box-sizing:border-box!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:56px auto!important;
+    align-items:center!important;gap:0 8px!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    padding:0 13px 9px!important;position:relative!important;top:auto!important;
+    overflow:visible!important;background:#191919!important;border:0!important;
+    border-bottom:1px solid #383838!important;box-shadow:none!important;
+  }
+  .sidebar>.brand {grid-column:1!important;grid-row:1!important;min-width:0!important;padding:0!important;gap:9px!important}
+  .sidebar .brand-mark {width:35px!important;height:35px!important;flex:0 0 35px!important}
+  .sidebar .brand-name {font-size:14px!important;color:#fff!important}
+  .sidebar .brand-sub {font-size:7px!important;color:#999!important}
+  .sidebar>.nav-caption,.sidebar>.nav-reveal-toggle {display:none!important}
+  .sidebar>.sidebar-bottom {grid-column:2!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;margin:0!important;padding:0!important;border:0!important}
+  .sidebar .sidebar-bottom .help-card,.sidebar .sidebar-foot {display:none!important}
+  .sidebar .sidebar-bottom>.nav-item {height:32px!important;min-height:32px!important;padding:0 9px!important;background:#292929!important;border:1px solid #454545!important;color:#fff!important}
+  .sidebar>.nav-list {
+    grid-column:1 / -1!important;grid-row:2!important;
+    display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:5px!important;width:100%!important;min-width:0!important;height:42px!important;
+    margin:0!important;padding:0 0 2px!important;overflow-x:auto!important;overflow-y:hidden!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;scrollbar-width:none!important;
+  }
+  .sidebar>.nav-list::-webkit-scrollbar {display:none!important}
+  .sidebar .nav-item {flex:0 0 auto!important;width:auto!important;height:34px!important;min-height:34px!important;padding:0 10px!important;gap:6px!important;white-space:nowrap!important;background:transparent!important;color:#ccc!important;border:1px solid transparent!important;border-radius:6px!important;font-size:10px!important}
+  .sidebar .nav-item.active {background:#343434!important;border-color:#555!important;color:#fff!important;box-shadow:inset 0 -2px #e50914!important}
+  .sidebar .nav-item svg {width:14px!important;height:14px!important;color:#aaa!important}
+  .main-area {width:100%!important;min-width:0!important}
+  .topbar {height:46px!important;min-height:46px!important;padding:0 14px!important}
+}
