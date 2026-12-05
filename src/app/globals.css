@@ -3683,3 +3683,9 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .shift-summary-grid .metric-note{font-size:10px;line-height:1.45;margin:0}
 @media(max-width:1050px){.shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.shift-summary-grid{grid-template-columns:1fr!important;gap:10px!important}.shift-summary-grid>.metric-card{min-height:108px;padding:16px}}
+
+/* Shift summary: use the full desktop row; avoid orphaned fourth card */
+.shift-summary-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row;gap:14px!important;width:100%;}
+.shift-summary-grid>.metric-card{grid-column:auto!important;width:100%;min-width:0;min-height:126px;padding:18px 20px!important;}
+@media(max-width:900px){.shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:560px){.shift-summary-grid{grid-template-columns:1fr!important;gap:10px!important;}}
