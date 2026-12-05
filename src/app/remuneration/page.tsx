@@ -70,7 +70,7 @@ export default function RemunerationPage(){
 <div className="remu-flow-summary"><div className="remu-flow-top"><span>Penerimaan BPJS 100%</span><b>{selectedReceipt?<AnimatedNumber value={amount} currency/>:"—"}</b></div><div className="remu-flow-top"><span>Pool jasa pelayanan 60%</span><b>{selectedReceipt?<AnimatedNumber value={jaspel} currency/>:"—"}</b></div></div>
 <div className="remu-flow-bar" aria-label="Pool jasa pelayanan sebesar 60 persen"><i/></div>
 <AllocationDonut amount={amount} available={!!selectedReceipt}/>
-<div className="remu-outside"><span>40% penerimaan di luar pool Jaspel</span><b>{selectedReceipt?<AnimatedNumber value={amount*.4} currency/>:"—"}</b></div>
+
 </div></article>
 <article className="remu-panel"><div className="remu-panel-head"><div><span>YOUR PERFORMANCE</span><h2>Ringkasan personal</h2><p>Capaian yang menjadi dasar pembagian hak Anda.</p></div><UserRound/></div>
 <div className="remu-personal"><div><span>Total jam jaga valid</span><b><AnimatedNumber value={own?.readiness??0}/><small> jam</small></b><p>Khusus Perawat dan Bidan, berdasarkan jam aktual diverifikasi.</p></div><div><span>Poin kontribusi valid</span><b><AnimatedNumber value={own?.contribution??0}/><small> poin</small></b><p>Aktivitas sendiri dan aktivitas pengganti yang disetujui.</p></div></div>
