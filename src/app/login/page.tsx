@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { FormEvent, PointerEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -166,8 +166,8 @@ export default function LoginPage() {
             <span className="intro-signal intro-signal-one" />
             <span className="intro-signal intro-signal-two" />
           </div>
-          <div className="cyber-intro-wordmark"><span>SENAYANG <em>{"///"}</em> FINANCE</span></div>
-          <div className="cyber-intro-caption">SECURE ACCESS PROTOCOL <i /> INITIALIZING</div>
+          <div className="cyber-intro-wordmark"><span>PORTAL KLAIM</span></div>
+          <div className="cyber-intro-caption">UPTD PUSKESMAS SENAYANG <i /> INITIALIZING</div>
           <div className="cyber-intro-progress"><i /></div>
         </div>
       )}
@@ -180,8 +180,8 @@ export default function LoginPage() {
           <div className="cyber-portal-mark" aria-label="Senayang cyber portal">
             <span className="cyber-orbit orbit-one" /><span className="cyber-orbit orbit-two" />
             <span className="cyber-core"><i /></span>
-            <b>SENAYANG <em>{"///"}</em> FINANCE</b>
-            <small>SECURE ACCESS PROTOCOL <span className={plugged ? "status-connected" : "status-disconnected"} aria-live="polite">{plugged ? "— CONNECTED • LIVE" : "— NOT CONNECTED"}</span></small>
+            <b>PORTAL KLAIM</b>
+            <small>UPTD PUSKESMAS SENAYANG <span className={plugged ? "status-connected" : "status-disconnected"} aria-live="polite">{plugged ? "— CONNECTED • LIVE" : "— NOT CONNECTED"}</span></small>
           </div>
           <div className="neon-tube" />
           <div className="neon-wall-caption">UPTD PUSKESMAS SENAYANG Â· SECURE STAFF ACCESS</div>
@@ -274,16 +274,16 @@ export default function LoginPage() {
           <section className="neon-login-sign" aria-label="Form masuk portal" aria-hidden={!cardOn}>
             <span className="neon-led" />
             <div className="neon-login-content">
-              <div className="neon-open">OPEN</div>
-              <h2>WELCOME BACK</h2>
-              <div className="neon-subtitle">{plugged ? "YOU'RE CONNECTED" : "AWAITING CONNECTION"}</div>
+              <div className="neon-open">AKSES PETUGAS</div>
+              <h2>Selamat Datang</h2>
+              <div className="neon-subtitle">{plugged ? "Silakan masuk ke akun Anda" : "Menunggu koneksi"}</div>
               <form onSubmit={submit} className="neon-form">
                 <label>EMAIL<input ref={emailRef} type="email" autoComplete="username" placeholder="email@example.com" value={email} onFocus={wakeForm} onChange={e => setEmail(e.target.value)} required disabled={!plugged} /></label>
-                <label>PASSWORD<div className="neon-password"><input ref={passwordRef} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="••••••••" value={password} onFocus={wakeForm} onChange={e => setPassword(e.target.value)} required disabled={!plugged} /><button type="button" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} onClick={() => { wakeForm(); setShowPassword(v => !v); }} disabled={!plugged}>{showPassword ? <EyeOff size={14} /> : <Eye size={14} />}</button></div></label>
+                <label>KATA SANDI<div className="neon-password"><input ref={passwordRef} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="••••••••" value={password} onFocus={wakeForm} onChange={e => setPassword(e.target.value)} required disabled={!plugged} /><button type="button" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} onClick={() => { wakeForm(); setShowPassword(v => !v); }} disabled={!plugged}>{showPassword ? <EyeOff size={14} /> : <Eye size={14} />}</button></div></label>
                 {error && <div className="neon-error" role="alert"><AlertCircle size={13} />{error}</div>}
-                <button ref={buttonRef} className="neon-signin" type="submit" disabled={!plugged || busy || connected}>{busy ? "CONNECTING..." : connected ? "CONNECTED" : "SIGN IN"}</button>
+                <button ref={buttonRef} className="neon-signin" type="submit" disabled={!plugged || busy || connected}>{busy ? "MEMPROSES..." : connected ? "BERHASIL MASUK" : "MASUK"}</button>
               </form>
-              <div className="neon-form-footer">SECURE ACCESS Â· REGISTERED STAFF ONLY</div>
+              <div className="neon-form-footer">AKSES TERBATAS UNTUK PETUGAS TERDAFTAR</div>
             </div>
             <div className="neon-success" aria-live="polite">
               <div className="success-ring"><Check size={29} /></div>
@@ -294,7 +294,7 @@ export default function LoginPage() {
           <div className="scene-footnote" aria-live="polite"><ShieldCheck size={11} /> {plugged ? "POWER CONNECTED · SECURE ACCESS READY" : "POWER DISCONNECTED · AWAITING CONNECTION"}</div>
         </section>
       </section>
-      <div className="neon-page-footer">Â© 2026 UPTD Puskesmas Senayang Â· Kabupaten Lingga</div>
+      <div className="neon-page-footer">© 2026 UPTD Puskesmas Senayang · Kabupaten Lingga</div>
     </main>
   );
 }

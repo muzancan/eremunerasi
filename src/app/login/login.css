@@ -960,3 +960,26 @@ html,body{overflow-x:hidden!important;overflow-y:auto!important}
  .neon-form input{height:48px!important}
 }
 @media(prefers-reduced-motion:reduce){.neon-login-page *,.neon-login-page *:before,.neon-login-page *:after{animation:none!important;transition:none!important}}
+/* LOGIN FINISHING PASS: coherent product language, browser autofill and no floating audio dock */
+body:has(.neon-login-page) .ui-sound-dock{display:none!important}
+.neon-login-page .cyber-portal-mark b{font-size:26px!important;letter-spacing:.2px!important}
+.neon-login-page .cyber-portal-mark b em{display:none!important}
+.neon-login-page .cyber-portal-mark small{font-size:10px!important;letter-spacing:1.1px!important}
+.neon-login-page .neon-open{font-size:9px!important;font-weight:800!important;letter-spacing:1.2px!important}
+.neon-login-page .neon-form input,
+.neon-login-page .neon-form input:-webkit-autofill,
+.neon-login-page .neon-form input:-webkit-autofill:hover,
+.neon-login-page .neon-form input:-webkit-autofill:focus,
+.neon-login-page .neon-form input:-webkit-autofill:active{
+  -webkit-text-fill-color:#fff!important;caret-color:#fff!important;
+  -webkit-box-shadow:0 0 0 1000px #232323 inset!important;
+  box-shadow:0 0 0 1000px #232323 inset!important;
+  transition:background-color 99999s ease-out 0s!important;
+}
+.neon-login-page .neon-form input::placeholder{color:#888!important;opacity:1!important}
+.neon-login-page .neon-form input:disabled{opacity:.65!important}
+.neon-login-page .neon-signin{width:100%!important;min-height:46px!important;font-size:13px!important;letter-spacing:.5px!important}
+.neon-login-page .neon-login-content{padding:29px!important}
+.neon-login-page .neon-login-content h2{font-size:25px!important;letter-spacing:-.5px!important}
+.neon-login-page .neon-form-footer{text-align:center!important;line-height:1.5!important}
+@media(max-width:600px){.neon-login-page .neon-login-content{padding:23px 19px!important}}
