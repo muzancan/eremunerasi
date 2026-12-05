@@ -3727,9 +3727,9 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .remu-transition-content h2{margin:0 0 25px;font-size:clamp(20px,4vw,28px);line-height:1.15;font-weight:850;letter-spacing:-.04em}
 .remu-transition-content h2 b{color:#a3e635}
 .remu-transition-progress{height:7px;width:min(100%,310px);margin:0 auto 10px;overflow:hidden;border-radius:99px;background:rgba(207,250,229,.15);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
-.remu-transition-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2dd4bf,#a3e635);box-shadow:0 0 16px rgba(163,230,53,.45);animation:remuTransitionProgress 10s linear 0s forwards;will-change:width}
-.remu-transition-percent{--remu-percent:0;animation:remuPercentCount 10s linear 0s forwards;color:#a9d8c9;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.08em}
-.remu-transition-percent:after{content:counter(remu-percent) "%";counter-reset:remu-percent var(--remu-percent)}
+.remu-transition-progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2dd4bf,#a3e635);box-shadow:0 0 16px rgba(163,230,53,.45);will-change:width}
+.remu-transition-percent{color:#a9d8c9;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+
 @keyframes remuTransitionReveal{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
 @keyframes remuTransitionContent{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes remuTransitionProgress{from{width:0}to{width:100%}}
