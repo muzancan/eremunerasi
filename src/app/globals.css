@@ -4057,3 +4057,98 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
  .remu-dashboard .allocation-breakdown{grid-template-columns:minmax(0,1fr)}
  .remu-dashboard .allocation-breakdown-card:last-child{grid-column:auto}
 }
+
+
+/* TECHNOLOGY LOADER — immersive but restrained motion system */
+.remu-transition-overlay{
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 48%,rgba(11,111,88,.46) 0%,transparent 34%),
+  radial-gradient(ellipse at 15% 18%,rgba(20,184,166,.13),transparent 30%),
+  radial-gradient(ellipse at 88% 82%,rgba(132,204,22,.10),transparent 27%),
+  linear-gradient(135deg,#031b19 0%,#052c27 48%,#031916 100%)!important;
+ animation:remuTransitionReveal 10s ease both;
+}
+.remu-transition-overlay:before{
+ width:min(82vw,680px);border:1px solid rgba(94,234,212,.15);
+ box-shadow:0 0 90px rgba(45,212,191,.055),inset 0 0 80px rgba(45,212,191,.035);
+ animation:remuLoaderOrbit 18s linear infinite;
+}
+.remu-transition-overlay:after{
+ width:min(62vw,500px);border:1px dashed rgba(163,230,53,.16);
+ animation:remuLoaderOrbit 26s linear infinite reverse;
+}
+.remu-tech-grid{
+ position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;
+ background-image:linear-gradient(rgba(94,234,212,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(94,234,212,.11) 1px,transparent 1px);
+ background-size:46px 46px;
+ mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);
+ animation:remuGridDrift 14s linear infinite;
+}
+.remu-tech-scan{
+ position:absolute;z-index:0;left:0;right:0;top:-35%;height:25%;
+ pointer-events:none;background:linear-gradient(180deg,transparent,rgba(45,212,191,.075),rgba(163,230,53,.035),transparent);
+ filter:blur(2px);animation:remuScanSweep 5s ease-in-out infinite;
+}
+.remu-tech-orbit{position:absolute;z-index:1;left:50%;top:50%;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}
+.remu-tech-orbit-a{width:min(72vw,590px);aspect-ratio:1;border:1px solid rgba(45,212,191,.18);animation:remuLoaderOrbit 22s linear infinite}
+.remu-tech-orbit-b{width:min(54vw,440px);aspect-ratio:1;border:1px solid rgba(163,230,53,.12);border-style:dotted;animation:remuLoaderOrbit 16s linear infinite reverse}
+.remu-tech-orbit i{position:absolute;display:block;width:7px;height:7px;border-radius:50%;background:#a3e635;box-shadow:0 0 12px 3px rgba(163,230,53,.45)}
+.remu-tech-orbit-a i:nth-child(1){left:14%;top:23%}
+.remu-tech-orbit-a i:nth-child(2){right:8%;top:54%;width:5px;height:5px;background:#5eead4}
+.remu-tech-orbit-a i:nth-child(3){left:47%;bottom:-3px;width:4px;height:4px;background:#5eead4}
+.remu-tech-orbit-b i:nth-child(1){right:16%;top:13%;width:4px;height:4px;background:#5eead4}
+.remu-tech-orbit-b i:nth-child(2){left:9%;bottom:25%;width:5px;height:5px}
+.remu-tech-particles{position:absolute;inset:0;pointer-events:none;z-index:1}
+.remu-tech-particles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#5eead4;box-shadow:0 0 12px 2px rgba(45,212,191,.7);animation:remuParticlePulse 2.8s ease-in-out infinite}
+.remu-tech-particles i:nth-child(1){left:18%;top:27%}
+.remu-tech-particles i:nth-child(2){left:29%;top:72%;animation-delay:.4s}
+.remu-tech-particles i:nth-child(3){left:78%;top:24%;animation-delay:.8s}
+.remu-tech-particles i:nth-child(4){left:84%;top:66%;animation-delay:1.2s}
+.remu-tech-particles i:nth-child(5){left:65%;top:14%;animation-delay:1.6s}
+.remu-tech-particles i:nth-child(6){left:12%;top:62%;animation-delay:2s}
+.remu-tech-particles i:nth-child(7){left:72%;top:84%;animation-delay:1s}
+.remu-tech-particles i:nth-child(8){left:40%;top:18%;animation-delay:1.4s}
+.remu-transition-content{width:min(100%,430px);animation:remuTechContentIn .9s cubic-bezier(.2,.8,.2,1) both}
+.remu-transition-mark{
+ position:relative;width:58px;height:58px;margin-bottom:20px;border-radius:18px;
+ border:1px solid rgba(167,243,208,.42);
+ background:linear-gradient(145deg,rgba(45,212,191,.2),rgba(6,78,59,.32));
+ box-shadow:0 0 0 7px rgba(45,212,191,.035),0 0 42px rgba(45,212,191,.2),inset 0 0 20px rgba(94,234,212,.08);
+ animation:remuLoaderFloat 2.4s ease-in-out infinite,remuMarkGlow 3s ease-in-out infinite;
+}
+.remu-transition-mark span{position:absolute;inset:-7px;border:1px solid rgba(163,230,53,.22);border-radius:22px;animation:remuMarkRing 3.2s ease-out infinite}
+.remu-transition-kicker{margin:0 0 12px;color:#6ee7c9;font-size:9px;font-weight:850;letter-spacing:.24em}
+.remu-transition-content h2{margin-bottom:24px;font-size:clamp(21px,4vw,30px);letter-spacing:-.045em;text-shadow:0 0 26px rgba(45,212,191,.16)}
+.remu-transition-content h2 b{color:#a3e635;text-shadow:0 0 22px rgba(163,230,53,.28)}
+.remu-transition-progress{position:relative;width:min(100%,320px);height:8px;margin-bottom:11px;background:rgba(167,243,208,.13);border:1px solid rgba(167,243,208,.1);box-shadow:0 0 22px rgba(45,212,191,.1)}
+.remu-transition-progress i{position:relative;background:linear-gradient(90deg,#14b8a6 0%,#2dd4bf 52%,#a3e635 100%);box-shadow:0 0 18px rgba(45,212,191,.5),0 0 30px rgba(163,230,53,.2)}
+.remu-transition-progress i:after{content:"";position:absolute;right:0;top:-4px;width:15px;height:14px;border-radius:50%;background:#eaffc8;box-shadow:0 0 12px 4px rgba(163,230,53,.65)}
+.remu-transition-progress span{position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.18) 48%,transparent 70%);background-size:220% 100%;animation:remuProgressShimmer 1.7s linear infinite}
+.remu-transition-readout{display:flex;align-items:center;justify-content:space-between;width:min(100%,320px);margin:0 auto;color:#a9d8c9}
+.remu-transition-readout strong{font-size:13px;font-weight:850;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.remu-transition-readout small{font-size:8px;font-weight:800;letter-spacing:.18em;color:rgba(167,243,208,.68)}
+.remu-transition-signal{display:flex;justify-content:center;gap:5px;margin:23px auto 0}
+.remu-transition-signal i{width:3px;height:8px;border-radius:4px;background:rgba(94,234,212,.3);animation:remuSignal 1.1s ease-in-out infinite}
+.remu-transition-signal i:nth-child(3n){animation-delay:.15s}
+.remu-transition-signal i:nth-child(3n + 1){animation-delay:.3s}
+.remu-transition-signal i:nth-child(3n + 2){animation-delay:.45s}
+@keyframes remuGridDrift{to{background-position:46px 46px}}
+@keyframes remuScanSweep{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:.8}100%{transform:translateY(580%);opacity:0}}
+@keyframes remuParticlePulse{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.7)}}
+@keyframes remuTechContentIn{from{opacity:0;transform:translateY(18px) scale(.97);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes remuMarkGlow{0%,100%{box-shadow:0 0 0 7px rgba(45,212,191,.035),0 0 28px rgba(45,212,191,.13)}50%{box-shadow:0 0 0 11px rgba(45,212,191,.045),0 0 48px rgba(45,212,191,.28)}}
+@keyframes remuMarkRing{0%{transform:scale(.85);opacity:.7}100%{transform:scale(1.35);opacity:0}}
+@keyframes remuProgressShimmer{to{background-position:-220% 0}}
+@keyframes remuSignal{0%,100%{height:5px;opacity:.3}50%{height:15px;opacity:1;background:#a3e635;box-shadow:0 0 9px rgba(163,230,53,.5)}}
+@media(max-width:600px){
+ .remu-tech-grid{background-size:32px 32px}
+ .remu-transition-content{width:min(100%,340px)}
+ .remu-transition-kicker{font-size:8px}
+ .remu-tech-orbit-a{width:88vw}
+ .remu-tech-orbit-b{width:68vw}
+}
+@media(prefers-reduced-motion:reduce){
+ .remu-transition-overlay,.remu-tech-grid,.remu-tech-scan,.remu-tech-orbit,.remu-tech-orbit i,.remu-tech-particles i,.remu-transition-mark,.remu-transition-mark span,.remu-transition-content,.remu-transition-progress span,.remu-transition-signal i{animation:none!important}
+ .remu-transition-progress i{transition:none!important}
+}
