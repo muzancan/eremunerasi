@@ -3715,3 +3715,101 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .content .shift-summary-grid .metric-note{font-size:9px!important;line-height:1.35!important;margin:0!important}
 @media(max-width:900px){.content .shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:520px){.content .shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.content .shift-summary-grid>.metric-card{min-height:104px!important;padding:13px!important}}
+
+
+/* Remuneration navigation intro: cinematic, lightweight and responsive */
+.remu-transition-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(26,112,94,.42),transparent 42%),linear-gradient(135deg,#031b19 0%,#062d28 52%,#061c25 100%);color:#f2fffb;animation:remuTransitionReveal 10s cubic-bezier(.16,.75,.24,1) both}
+.remu-transition-overlay:before,.remu-transition-overlay:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(110,231,183,.07) 50%,transparent 58%);transform:translateX(-65%) rotate(-12deg);animation:remuTransitionSweep 5s ease-in-out infinite}
+.remu-transition-overlay:after{animation-delay:1.4s;opacity:.5}
+.remu-transition-content{position:relative;z-index:2;width:min(100%,560px);text-align:center;animation:remuTransitionContent 1.2s .2s both}
+.remu-transition-mark{width:76px;height:76px;margin:0 auto 24px;display:grid;place-items:center;border:1px solid rgba(167,243,208,.35);border-radius:24px;background:linear-gradient(145deg,rgba(52,211,153,.25),rgba(20,184,166,.09));color:#a7f3d0;box-shadow:0 0 55px rgba(45,212,191,.18),inset 0 1px rgba(255,255,255,.15);animation:remuTransitionFloat 3s ease-in-out infinite}
+.remu-transition-kicker{display:block;color:#83d8c0;font-size:10px;font-weight:850;letter-spacing:.24em}
+.remu-transition-content h2{margin:15px 0 0;font-size:clamp(24px,5vw,42px);line-height:1.1;font-weight:850;letter-spacing:-.045em}
+.remu-transition-content h2 b{color:#a7f36e}
+.remu-transition-content p{margin:14px auto 28px;color:#b4d4cb;font-size:13px;line-height:1.7}
+.remu-transition-progress{height:5px;width:min(100%,360px);margin:0 auto 15px;overflow:hidden;border-radius:99px;background:rgba(207,250,229,.13)}
+.remu-transition-progress i{display:block;width:100%;height:100%;border-radius:inherit;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#2dd4bf,#a3e635,#d9f99d);box-shadow:0 0 18px rgba(163,230,53,.35);animation:remuTransitionProgress 9.6s linear .2s forwards}
+.remu-transition-content small{color:#719f94;font-size:8px;font-weight:800;letter-spacing:.13em}
+.remu-transition-content small strong{padding:0 5px;color:#a3e635}
+.remu-transition-orbit{position:absolute;width:min(76vw,620px);aspect-ratio:1;border:1px solid rgba(110,231,183,.1);border-radius:50%;pointer-events:none}
+.remu-transition-orbit:before,.remu-transition-orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#a3e635;box-shadow:0 0 20px #a3e635}
+.remu-transition-orbit:before{top:17%;left:18%}.remu-transition-orbit:after{right:13%;bottom:23%;width:6px;height:6px;background:#5eead4;box-shadow:0 0 18px #5eead4}
+.remu-transition-orbit.orbit-one{animation:remuOrbit 18s linear infinite}
+.remu-transition-orbit.orbit-two{width:min(94vw,790px);border-style:dashed;border-color:rgba(94,234,212,.07);animation:remuOrbit 28s linear infinite reverse}
+@keyframes remuTransitionReveal{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
+@keyframes remuTransitionContent{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes remuTransitionProgress{to{transform:scaleX(1)}}
+@keyframes remuTransitionSweep{0%,100%{transform:translateX(-65%) rotate(-12deg)}50%{transform:translateX(65%) rotate(-12deg)}}
+@keyframes remuTransitionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes remuOrbit{to{transform:rotate(360deg)}}
+
+/* Remuneration page responsive layout refinements */
+.remu-page-shell{min-width:0}
+.remu-dashboard .remu-heading{min-width:0}
+.remu-dashboard .remu-heading>div{min-width:0}
+.remu-dashboard .remu-kpis{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+.remu-dashboard .remu-kpi{min-width:0}
+.remu-dashboard .remu-period select{max-width:100%;min-width:min(250px,100%)}
+.remu-dashboard .remu-panel{min-width:0}
+.remu-dashboard .remu-panel-head{gap:14px;min-width:0}
+.remu-dashboard .remu-panel-head>div{min-width:0}
+.remu-dashboard .remu-flow{min-width:0}
+.remu-dashboard .remu-flow-top{flex-wrap:wrap}
+.remu-dashboard .remu-receipt-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:20px;align-items:start}
+.remu-dashboard .remu-receipt-layout>*{min-width:0}
+.remu-dashboard table{min-width:720px}
+.remu-dashboard .overflow-x-auto{max-width:100%;overscroll-behavior-x:contain}
+.remu-dashboard input,.remu-dashboard select,.remu-dashboard textarea{max-width:100%}
+@media(max-width:1100px){
+ .remu-dashboard .remu-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .remu-dashboard .remu-receipt-layout{grid-template-columns:1fr}
+ .remu-dashboard .remu-profile{min-width:0;max-width:100%}
+}
+@media(max-width:760px){
+ .remu-dashboard{padding:14px!important;background-attachment:scroll}
+ .remu-dashboard .remu-page-shell{gap:16px!important}
+ .remu-dashboard .remu-hero{padding:24px 21px;border-radius:21px}
+ .remu-dashboard .remu-hero h1{font-size:clamp(30px,8vw,42px)!important;line-height:1.08}
+ .remu-dashboard .remu-profile{width:100%;padding:12px 14px}
+ .remu-dashboard .remu-period{align-items:stretch;padding:16px;border-radius:16px}
+ .remu-dashboard .remu-period>div,.remu-dashboard .remu-period select{width:100%;min-width:0}
+ .remu-dashboard .remu-heading{align-items:flex-start;flex-direction:column}
+ .remu-dashboard .remu-heading h2{font-size:19px}
+ .remu-dashboard .remu-ok,.remu-dashboard .remu-wait{max-width:100%;white-space:normal}
+ .remu-dashboard .remu-kpis{gap:10px}
+ .remu-dashboard .remu-kpi{min-height:145px;padding:16px;border-radius:17px}
+ .remu-dashboard .remu-kpi strong{margin-top:13px;font-size:clamp(17px,4.5vw,23px)}
+ .remu-dashboard .remu-panel{border-radius:17px}
+ .remu-dashboard .remu-panel-head{padding:17px}
+ .remu-dashboard .remu-flow{padding:17px}
+ .remu-dashboard .remu-personal{padding:14px;gap:8px}
+ .remu-dashboard .remu-personal>div{padding:12px}
+ .remu-dashboard .remu-result{margin:0 14px 14px}
+ .remu-dashboard .remu-receipt-body,.remu-dashboard .remu-side-content{padding:15px}
+}
+@media(max-width:520px){
+ .remu-dashboard{padding:11px!important}
+ .remu-dashboard .remu-page-shell{gap:13px!important}
+ .remu-dashboard .remu-ghost,.remu-dashboard .remu-refresh{padding:9px 11px;font-size:11px}
+ .remu-dashboard .remu-hero{padding:21px 17px}
+ .remu-dashboard .remu-hero h1{font-size:32px!important}
+ .remu-dashboard .remu-eyebrow{font-size:8px;letter-spacing:.1em}
+ .remu-dashboard .remu-kpis{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .remu-kpi{min-height:125px}
+ .remu-dashboard .remu-personal{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .remu-flow-top{align-items:flex-start;flex-direction:column}
+ .remu-dashboard .remu-outside{align-items:flex-start;flex-direction:column}
+ .remu-dashboard .remu-panel-head h2{font-size:15px}
+ .remu-dashboard .remu-receipt-fields{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .remu-receipt-status{align-items:flex-start}
+ .remu-dashboard .remu-receipt-status>div{min-width:0}
+ .remu-dashboard .remu-receipt-status span{overflow-wrap:anywhere}
+ .remu-dashboard .remu-receipt-foot{align-items:flex-start}
+ .remu-dashboard .remu-profile small{line-height:1.5;overflow-wrap:anywhere}
+ .remu-transition-content small{font-size:7px;letter-spacing:.07em}
+}
+@media(prefers-reduced-motion:reduce){
+ .remu-transition-overlay{animation-duration:1.2s}
+ .remu-transition-progress i{animation-duration:1s}
+ .remu-transition-orbit,.remu-transition-mark,.remu-transition-overlay:before,.remu-transition-overlay:after{animation:none}
+}
