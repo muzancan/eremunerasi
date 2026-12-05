@@ -4019,3 +4019,41 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
  .remu-dashboard .allocation-total-row{padding:12px}
  .remu-dashboard .allocation-breakdown-card{padding:12px}
 }
+
+
+/* Fix allocation content being squeezed into one half of a two-column grid */
+.remu-dashboard .remu-flow{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:15px!important;
+}
+.remu-dashboard .remu-flow>*{grid-column:1/-1!important;width:100%;min-width:0}
+.remu-dashboard .remu-flow-summary{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+ width:100%;min-width:0
+}
+.remu-dashboard .remu-flow-top{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ min-width:0;padding:12px 14px;border:1px solid #e2ece7;border-radius:12px;
+ background:#f8fbf9;font-size:12px;line-height:1.45
+}
+.remu-dashboard .remu-flow-top span{min-width:0}
+.remu-dashboard .remu-flow-top b{flex:none;text-align:right;overflow-wrap:anywhere}
+.remu-dashboard .allocation-visual{width:100%;grid-template-columns:minmax(0,1fr)}
+.remu-dashboard .allocation-breakdown{grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:12px}
+.remu-dashboard .allocation-breakdown-card{padding:15px;min-height:142px}
+.remu-dashboard .allocation-card-heading{flex-wrap:wrap;row-gap:7px}
+.remu-dashboard .allocation-card-heading b{font-size:12px}
+.remu-dashboard .allocation-card-heading strong{font-size:16px}
+.remu-dashboard .allocation-breakdown-card p{font-size:11px;min-height:32px}
+.remu-dashboard .allocation-card-value{font-size:15px}
+@media(max-width:760px){
+ .remu-dashboard .remu-flow-summary{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .allocation-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .remu-dashboard .allocation-breakdown-card:last-child{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .remu-dashboard .allocation-breakdown{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .allocation-breakdown-card:last-child{grid-column:auto}
+}
