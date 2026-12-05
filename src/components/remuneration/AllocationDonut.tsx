@@ -1,14 +1,24 @@
 "use client";
-import {useState} from "react";
 import AnimatedNumber from "./AnimatedNumber";
 type Segment={id:string;label:string;percent:number;amount:number;color:string;description:string};
 export default function AllocationDonut({amount,available}:{amount:number;available:boolean}){
- const segments:Segment[]=[{id:"ready",label:"Kesiapsiagaan",percent:18,amount:amount*.18,color:"#22a06b",description:"30% dari pool Jaspel; berdasarkan jam jaga valid."},{id:"contribution",label:"Kontribusi",percent:42,amount:amount*.42,color:"#8b5cf6",description:"70% dari pool Jaspel; berdasarkan poin aktivitas."},{id:"outside",label:"Di luar pool Jaspel",percent:40,amount:amount*.4,color:"#94a3b8",description:"Bagian penerimaan di luar alokasi jasa pelayanan."}];
- const [active,setActive]=useState("ready");const chosen=segments.find(s=>s.id===active)||segments[0];let offset=0;
- return <div className="allocation-donut-layout">
- <div className="allocation-donut-wrap" role="group" aria-label="Diagram alokasi penerimaan: kesiapsiagaan 18 persen, kontribusi 42 persen, di luar pool 40 persen">
- <svg viewBox="0 0 220 220" className="allocation-donut" aria-hidden="true"><circle cx="110" cy="110" r="78" fill="none" stroke="var(--glass-track)" strokeWidth="22"/>{available?segments.map(s=>{const start=offset;offset+=s.percent;return <circle key={s.id} className={`donut-segment ${active===s.id?"active":""} ${active!==s.id?"dimmed":""}`} cx="110" cy="110" r="78" fill="none" stroke={s.color} strokeWidth="22" strokeLinecap="round" pathLength="100" strokeDashoffset={-start} style={{"--segment-dash":`${s.percent-.7} ${100-s.percent+.7}`} as React.CSSProperties} transform="rotate(-90 110 110)" tabIndex={0} role="button" aria-label={`${s.label}, ${s.percent} persen`} onMouseEnter={()=>setActive(s.id)} onFocus={()=>setActive(s.id)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setActive(s.id)}}}/> }):<circle cx="110" cy="110" r="78" fill="none" stroke="var(--glass-track)" strokeWidth="22" strokeDasharray="3 7" strokeLinecap="round"/>}</svg>
- <div className="allocation-donut-center">{available?<><span>{chosen.label}</span><strong><AnimatedNumber value={chosen.amount} currency duration={700}/></strong><small>{chosen.percent}% dari penerimaan</small></>:<><span>Belum tersedia</span><strong>—</strong><small>Menunggu realisasi BPJS</small></>}</div></div>
- <div className="allocation-legend">{segments.map(s=><button type="button" key={s.id} className={`allocation-legend-row ${active===s.id?"active":""}`} onMouseEnter={()=>setActive(s.id)} onFocus={()=>setActive(s.id)} onClick={()=>setActive(s.id)} aria-pressed={active===s.id} disabled={!available}><span className="legend-dot" style={{background:s.color}}/><span className="legend-copy"><b>{s.label}</b><small>{s.description}</small></span><strong>{s.percent}%</strong></button>)}</div>
- </div>
+ const segments:Segment[]=[
+  {id:"ready",label:"Kesiapsiagaan",percent:18,amount:amount*.18,color:"#0d9b78",description:"30% dari pool Jaspel"},
+  {id:"contribution",label:"Kontribusi",percent:42,amount:amount*.42,color:"#8b5cf6",description:"70% dari pool Jaspel"},
+  {id:"outside",label:"Di luar pool Jaspel",percent:40,amount:amount*.4,color:"#94a3b8",description:"Tidak masuk alokasi jasa pelayanan"}
+ ];
+ return <div className="allocation-visual">
+  <div className="allocation-total-row"><div><span>Total penerimaan BPJS</span><strong>{available?<AnimatedNumber value={amount} currency duration={700}/>:"Menunggu realisasi"}</strong></div><span className="allocation-total-badge">100%</span></div>
+  <div className="allocation-stack" role="img" aria-label="Komposisi penerimaan: kesiapsiagaan 18 persen, kontribusi 42 persen, di luar pool Jaspel 40 persen">
+   {segments.map(s=><div key={s.id} style={{width:s.percent+"%",background:s.color}} title={s.label+" "+s.percent+"%"} />)}
+  </div>
+  <div className="allocation-breakdown">
+   {segments.map(s=><article className="allocation-breakdown-card" key={s.id}>
+    <div className="allocation-card-heading"><span className="allocation-card-dot" style={{background:s.color}}/><b>{s.label}</b><strong>{s.percent}%</strong></div>
+    <p>{s.description}</p>
+    <div className="allocation-card-value">{available?<AnimatedNumber value={s.amount} currency duration={700}/>:"—"}</div>
+    <small>dari total penerimaan</small>
+   </article>)}
+  </div>
+ </div>;
 }
