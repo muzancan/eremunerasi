@@ -3860,7 +3860,7 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .remu-dashboard .remu-period p{font-size:12px;color:#617b74;line-height:1.5}
 .remu-dashboard .remu-period select{
   min-height:43px;min-width:min(260px,100%);border:1px solid #cbded6;border-radius:10px;
-  color:#244b41;background:#fff;font:600 13px inherit
+  color:#244b41;background:#fff;font-family:inherit;font-size:13px;font-weight:600
 }
 .remu-dashboard .remu-heading{align-items:center;gap:16px;margin:2px 2px 0}
 .remu-dashboard .remu-heading>div>span,.remu-dashboard .remu-panel-head>div>span{
