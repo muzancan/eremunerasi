@@ -3526,3 +3526,14 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
  .employee-workspace .welcome-row,.employee-workspace .metric-card,.employee-workspace .panel{animation:none!important}
  .app-shell:has(.employee-workspace):before,.app-shell:has(.employee-workspace):after{animation:none!important}
 }
+
+/* Serah terima tugas: approval langsung antarpegawai */
+.delegation-list{display:grid;gap:12px}
+.delegation-card{padding:18px;border:1px solid rgba(115,211,218,.2);border-radius:14px;background:rgba(12,39,36,.72);min-width:0}
+.delegation-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.delegation-card h4{margin:13px 0 6px;color:var(--text-primary,#eefbf8);font-size:15px}
+.delegation-card p{margin:0 0 10px;color:var(--text-secondary,#9ab8b2);line-height:1.6}
+.delegation-card small{color:var(--text-muted,#789b95)}
+.delegation-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.delegation-actions .primary-btn{margin:0}
+@media(max-width:640px){.delegation-card{padding:14px}.delegation-actions>*{flex:1;justify-content:center}.delegation-card-head{align-items:flex-start}}
