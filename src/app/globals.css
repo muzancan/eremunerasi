@@ -956,7 +956,7 @@ body{background:var(--portal-bg);color:var(--portal-ink)}
 .summary-count b{width:92px;height:92px;display:grid;place-items:center;flex:0 0 92px;border-radius:50%;border:8px solid rgba(34,160,107,.13);border-top-color:#22a06b;border-right-color:#8bc34a;background:rgba(236,250,242,.72);color:#0f5c4d;font-size:30px;font-weight:850;font-variant-numeric:tabular-nums;animation:portalRing 1.2s ease both}
 .summary-count span{font-size:12px;line-height:1.5;color:#5e7a6e}
 .panel>.muted{margin:0 22px 24px;padding:14px 15px;border:1px dashed rgba(34,160,107,.3);border-radius:14px;background:rgba(238,250,243,.7);color:#4f7464;font-size:12px}
-.panel>.muted:before{content:"â¦";margin-right:8px;color:#22a06b}
+.panel>.muted:before{content:"✦";margin-right:8px;color:#22a06b}
 .panel:hover{box-shadow:0 24px 60px rgba(15,92,77,.12)}
 .tag.open,.tag.verified,.tag.approved{background:#d8f7e7;color:#087a56}
 .tag.submitted,.tag.draft,.tag.verification{background:#fff1cf;color:#9a6208}
@@ -1517,7 +1517,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #6ee7b7!important;outline
 }
 @media(prefers-reduced-motion:reduce){.dashboard-period-panel>.table-wrap>table tbody tr{transition:none!important}}
 /* =========================================================
-   SENAYANG DESIGN SYSTEM 2026 � portal-wide UI refinement
+   SENAYANG DESIGN SYSTEM 2026 � portal-wide UI refinement
    ========================================================= */
 :root {
   --ink:#173b32;
@@ -1666,7 +1666,7 @@ button:disabled { cursor:not-allowed; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
-/* NAVIGATION REDESIGN � editorial, compact product navigation */
+/* NAVIGATION REDESIGN � editorial, compact product navigation */
 .sidebar {
   width: 276px !important;
   flex-basis: 276px !important;
