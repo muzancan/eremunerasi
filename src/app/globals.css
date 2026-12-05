@@ -3436,3 +3436,93 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
   html body .app-shell .main-area .content .shift-table-wrap .shift-table th,
   html body .app-shell .main-area .content .shift-table-wrap .shift-table td{padding:11px 9px!important}
 }
+
+/* EMPLOYEE WORKSPACE — responsive hierarchy and balanced dashboard */
+.employee-workspace{min-width:0}
+.employee-workspace .content{max-width:1540px;padding-top:clamp(18px,2.2vw,32px)}
+.employee-workspace .welcome-row{min-height:168px;margin-bottom:18px;padding:clamp(22px,2.6vw,36px);border-radius:22px}
+.employee-workspace .welcome-row h1{font-size:clamp(34px,3.5vw,48px)}
+.employee-workspace .status-banner{margin-bottom:16px;min-height:76px}
+.employee-workspace .status-banner>div:nth-child(2){display:grid;gap:5px;min-width:0;flex:1}
+.employee-workspace .status-banner span{line-height:1.55}
+.employee-workspace .metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 18px}
+.employee-workspace .metric-card{min-width:0;min-height:168px;padding:20px 22px;border-radius:18px}
+.employee-workspace .metric-label{font-size:12px;line-height:1.45}
+.employee-workspace .metric-value{overflow-wrap:anywhere;font-size:clamp(25px,2.2vw,34px)}
+.employee-workspace .metric-note{line-height:1.55}
+.employee-workspace .dashboard-grid{grid-template-columns:minmax(0,1.3fr) minmax(300px,.9fr);align-items:stretch;gap:16px;margin-top:0}
+.employee-workspace .dashboard-grid>.panel{min-width:0;min-height:250px}
+.employee-workspace .panel-head{padding:20px 22px 15px}
+.employee-workspace .panel-head h3{font-size:16px}
+.employee-workspace .dashboard-grid>.panel>div[style*="grid-template-columns"]{padding:18px 20px 8px}
+.employee-workspace .dashboard-grid>.panel>div[style*="grid-template-columns"]>*{min-width:0;min-height:48px;gap:8px;padding:12px 10px;line-height:1.35}
+.employee-workspace .dashboard-grid .summary-count{margin:20px 22px 14px}
+.employee-workspace .dashboard-grid .summary-count b{width:76px;height:76px;flex-basis:76px;font-size:25px}
+.employee-workspace .dashboard-grid .muted{line-height:1.6;overflow-wrap:anywhere}
+.employee-workspace .small-action{max-width:100%;white-space:normal}
+@media(max-width:1100px){
+ .employee-workspace .dashboard-grid{grid-template-columns:minmax(0,1fr)}
+ .employee-workspace .dashboard-grid>.panel{min-height:unset}
+}
+@media(max-width:760px){
+ .app-shell:has(.employee-workspace){display:flex;flex-direction:column;min-height:100vh}
+ .app-shell:has(.employee-workspace)>.sidebar{position:sticky;top:0;z-index:50;width:100%;height:auto;min-height:0;max-height:none;flex:0 0 auto;overflow:visible;padding:10px 12px 8px;border-right:0;border-bottom:1px solid rgba(52,211,153,.18);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+ .app-shell:has(.employee-workspace) .brand{display:flex;align-items:center;gap:10px;margin:0 0 9px;padding:0 2px 8px;border-bottom:1px solid rgba(148,163,184,.15)}
+ .app-shell:has(.employee-workspace) .brand-mark{width:36px;height:36px}
+ .app-shell:has(.employee-workspace) .brand-name{font-size:14px}
+ .app-shell:has(.employee-workspace) .brand-sub{font-size:8px}
+ .app-shell:has(.employee-workspace) .nav-caption,.app-shell:has(.employee-workspace) .nav-reveal-toggle{display:none}
+ .app-shell:has(.employee-workspace) .nav-list{display:flex;flex-direction:row;gap:7px;overflow-x:auto;overflow-y:hidden;padding:0 0 3px;scrollbar-width:thin;scroll-snap-type:x proximity}
+ .app-shell:has(.employee-workspace) .nav-item{flex:0 0 auto;width:auto;min-height:38px;height:38px;padding:0 12px;gap:7px;border-radius:10px;white-space:nowrap;scroll-snap-align:start;font-size:11px}
+ .app-shell:has(.employee-workspace) .nav-item svg{width:15px;height:15px}
+ .app-shell:has(.employee-workspace) .sidebar-bottom{display:none}
+ .employee-workspace{width:100%;min-width:0}
+ .employee-workspace .topbar{position:relative;height:auto;min-height:56px;padding:9px 14px}
+ .employee-workspace .crumb{font-size:11px}
+ .employee-workspace .top-actions{gap:7px}
+ .employee-workspace .profile{padding:5px 8px;gap:7px}
+ .employee-workspace .profile-copy b{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+ .employee-workspace .profile-copy span{font-size:9px}
+ .employee-workspace .avatar{width:30px;height:30px;font-size:10px}
+ .employee-workspace .content{padding:14px 12px 28px}
+ .employee-workspace .welcome-row{min-height:unset;padding:22px 18px;margin-bottom:13px;border-radius:17px;gap:12px}
+ .employee-workspace .welcome-row h1{font-size:clamp(30px,8vw,40px);letter-spacing:-1.2px}
+ .employee-workspace .eyebrow{font-size:8px;letter-spacing:1.2px;margin-bottom:8px}
+ .employee-workspace .subtitle{font-size:11px;line-height:1.55;margin-top:8px}
+ .employee-workspace .welcome-row>.tag{align-self:flex-start;font-size:9px}
+ .employee-workspace .status-banner{padding:12px;gap:10px;border-radius:13px}
+ .employee-workspace .status-symbol{width:34px;height:34px;flex:0 0 34px}
+ .employee-workspace .status-banner b{font-size:11px}
+ .employee-workspace .status-banner span{font-size:10px}
+ .employee-workspace .status-pill{font-size:8px;padding:6px 8px}
+ .employee-workspace .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+ .employee-workspace .metric-card{min-height:142px;padding:14px;border-radius:14px}
+ .employee-workspace .metric-card:last-child{grid-column:1/-1;min-height:128px}
+ .employee-workspace .metric-icon{width:34px;height:34px;margin-bottom:11px;border-radius:11px}
+ .employee-workspace .metric-label{font-size:10px}
+ .employee-workspace .metric-value{font-size:clamp(21px,6vw,28px);letter-spacing:-.5px}
+ .employee-workspace .metric-card:last-child .metric-value{font-size:clamp(20px,5vw,25px)!important}
+ .employee-workspace .metric-note{font-size:9px}
+ .employee-workspace .dashboard-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+ .employee-workspace .dashboard-grid>.panel{border-radius:15px}
+ .employee-workspace .panel-head{padding:15px 15px 12px}
+ .employee-workspace .panel-head h3{font-size:14px}
+ .employee-workspace .panel-head p{font-size:10px;line-height:1.5}
+ .employee-workspace .dashboard-grid>.panel>div[style*="grid-template-columns"]{grid-template-columns:1fr!important;gap:8px!important;padding:12px 14px 8px}
+ .employee-workspace .dashboard-grid>.panel>div[style*="grid-template-columns"]>*{width:100%;min-height:44px}
+ .employee-workspace .dashboard-grid .summary-count{margin:14px 15px 10px}
+ .employee-workspace .dashboard-grid .summary-count b{width:62px;height:62px;flex-basis:62px;border-width:6px;font-size:21px}
+ .employee-workspace .dashboard-grid .summary-count span{font-size:10px}
+ .employee-workspace .dashboard-grid .muted{margin:0 15px 15px!important;font-size:10px}
+}
+@media(max-width:380px){
+ .employee-workspace .topbar{align-items:flex-start}
+ .employee-workspace .profile-copy{display:none}
+ .employee-workspace .metric-card{padding:12px}
+ .employee-workspace .metric-value{font-size:21px}
+ .employee-workspace .status-pill{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .employee-workspace .welcome-row,.employee-workspace .metric-card,.employee-workspace .panel{animation:none!important}
+ .app-shell:has(.employee-workspace):before,.app-shell:has(.employee-workspace):after{animation:none!important}
+}
