@@ -3537,3 +3537,15 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .delegation-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px}
 .delegation-actions .primary-btn{margin:0}
 @media(max-width:640px){.delegation-card{padding:14px}.delegation-actions>*{flex:1;justify-content:center}.delegation-card-head{align-items:flex-start}}
+
+/* Delegation form: consistent alignment and responsive field rhythm */
+.delegation-form-panel .delegation-form-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:18px 14px;margin-bottom:18px}
+.delegation-form-panel .delegation-form-grid>.field{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;line-height:1.4}
+.delegation-form-panel .delegation-form-grid>.field>input,.delegation-form-panel .delegation-form-grid>.field>select{box-sizing:border-box;width:100%;height:44px;min-height:44px;margin:0}
+.delegation-form-panel .delegation-search-hint{display:block;order:3;margin-top:-2px;color:#86aaa4;font-size:10px;font-weight:500;line-height:1.4}
+.delegation-form-panel .delegation-recipient-field{position:relative}
+.delegation-form-panel .delegation-recipient-field>[role="listbox"]{position:absolute!important;top:100%;left:0;right:0;z-index:80;margin-top:5px!important;max-height:250px;overflow:auto}
+.delegation-form-panel .delegation-recipient-field>input[type="hidden"]{display:none}
+.delegation-form-panel>.primary-btn{margin-top:0;min-height:42px}
+@media(max-width:1100px){.delegation-form-panel .delegation-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.delegation-form-panel{padding:14px!important}.delegation-form-panel .delegation-form-grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:16px}.delegation-form-panel .delegation-form-grid>.field>input,.delegation-form-panel .delegation-form-grid>.field>select{height:46px;min-height:46px}.delegation-form-panel>.primary-btn{width:100%!important;justify-content:center}.delegation-form-panel .delegation-recipient-field>[role="listbox"]{position:relative!important;top:auto;left:auto;right:auto}}
