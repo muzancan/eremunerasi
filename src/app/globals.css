@@ -2495,3 +2495,128 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-ser
  .content>.welcome-row{align-items:flex-start!important;flex-direction:column!important;gap:12px!important}
 }
 @media(prefers-reduced-motion:reduce){.app-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* NAVBAR REPAIR — explicit desktop geometry; neutralize legacy collapsed/grid rules */
+@media(min-width:761px){
+ html body main.app-shell{
+  display:block!important;position:relative!important;width:100%!important;min-height:100vh!important;
+  padding:0!important;margin:0!important;overflow:visible!important
+ }
+ html body main.app-shell>aside.sidebar,
+ html body main.app-shell>aside.sidebar.nav-expanded,
+ html body main.app-shell>aside.sidebar.nav-collapsed{
+  position:fixed!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  justify-content:flex-start!important;inset:0 auto 0 0!important;top:0!important;left:0!important;right:auto!important;bottom:0!important;
+  width:264px!important;min-width:264px!important;max-width:264px!important;flex:0 0 264px!important;
+  height:100vh!important;min-height:100vh!important;max-height:100vh!important;
+  margin:0!important;padding:22px 16px 16px!important;gap:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;transform:none!important;
+  background:#061716!important;border:0!important;border-right:1px solid #24403d!important;
+  border-radius:0!important;box-shadow:none!important;z-index:1000!important
+ }
+ html body main.app-shell>aside.sidebar .nav-reveal-toggle{display:none!important}
+ html body main.app-shell>aside.sidebar .brand{
+  position:relative!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:58px!important;
+  margin:0 0 18px!important;padding:0 8px 18px!important;gap:12px!important;
+  background:transparent!important;border:0!important;border-bottom:1px solid #203b38!important;
+  transform:none!important
+ }
+ html body main.app-shell>aside.sidebar .brand>div:last-child{
+  display:block!important;visibility:visible!important;opacity:1!important
+ }
+ html body main.app-shell>aside.sidebar .nav-caption{
+  position:static!important;display:block!important;flex:0 0 auto!important;width:auto!important;height:auto!important;
+  margin:3px 10px 12px!important;padding:0!important;color:#66817e!important;
+  font-size:9px!important;line-height:1.3!important;letter-spacing:1.5px!important
+ }
+ html body main.app-shell>aside.sidebar nav.nav-list{
+  position:static!important;inset:auto!important;display:flex!important;flex:1 1 auto!important;
+  flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0 0 16px!important;gap:5px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  grid-column:auto!important;grid-row:auto!important;transform:none!important;float:none!important;
+  background:transparent!important;border:0!important;box-shadow:none!important
+ }
+ html body main.app-shell>aside.sidebar nav.nav-list>.nav-item,
+ html body main.app-shell>aside.sidebar nav.nav-list>a.nav-item{
+  position:relative!important;inset:auto!important;display:flex!important;flex:0 0 43px!important;
+  flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;min-width:0!important;max-width:none!important;height:43px!important;min-height:43px!important;
+  margin:0!important;padding:0 12px!important;gap:12px!important;transform:none!important;
+  border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+  color:#a8bfba!important;font-size:11px!important;line-height:1!important;white-space:nowrap!important;
+  text-align:left!important
+ }
+ html body main.app-shell>aside.sidebar .nav-list .nav-item span{
+  display:inline!important;visibility:visible!important;opacity:1!important;position:static!important;
+  width:auto!important;height:auto!important;overflow:visible!important
+ }
+ html body main.app-shell>aside.sidebar .nav-list .nav-item svg{
+  display:block!important;flex:0 0 17px!important;width:17px!important;height:17px!important
+ }
+ html body main.app-shell>aside.sidebar .nav-list .nav-item.active{
+  background:rgba(111,224,237,.13)!important;border-color:rgba(111,224,237,.18)!important;
+  color:#6fe0ed!important;box-shadow:none!important
+ }
+ html body main.app-shell>aside.sidebar .nav-list .nav-item.active:before,
+ html body main.app-shell>aside.sidebar .nav-list .nav-item.active:after{display:none!important}
+ html body main.app-shell>aside.sidebar .sidebar-bottom{
+  position:static!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;
+  flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;
+  width:100%!important;height:auto!important;min-height:0!important;margin:auto 0 0!important;padding:14px 0 0!important;
+  gap:10px!important;grid-column:auto!important;grid-row:auto!important;transform:none!important;
+  border:0!important;border-top:1px solid #203b38!important;background:transparent!important
+ }
+ html body main.app-shell>aside.sidebar .sidebar-bottom .help-card,
+ html body main.app-shell>aside.sidebar .sidebar-bottom .sidebar-foot{display:block!important;position:static!important}
+ html body main.app-shell>aside.sidebar .sidebar-bottom>.nav-item{
+  position:static!important;display:flex!important;width:100%!important;height:40px!important;min-height:40px!important;
+  flex:0 0 40px!important;justify-content:flex-start!important;padding:0 12px!important;margin:0!important;
+  background:transparent!important;border:1px solid #24403d!important;color:#a8bfba!important
+ }
+ html body main.app-shell>section.main-area{
+  position:relative!important;display:block!important;width:calc(100% - 264px)!important;
+  min-width:0!important;max-width:none!important;min-height:100vh!important;height:auto!important;
+  margin:0 0 0 264px!important;padding:0!important;overflow:visible!important;transform:none!important
+ }
+ html body main.app-shell>section.main-area>.topbar{
+  position:sticky!important;top:0!important;left:auto!important;right:auto!important;
+  display:flex!important;width:100%!important;height:68px!important;min-height:68px!important;
+  margin:0!important;padding:0 clamp(22px,2.5vw,40px)!important
+ }
+ html body main.app-shell>section.main-area>.content{
+  display:block!important;position:relative!important;width:100%!important;max-width:1600px!important;
+  margin:0 auto!important;padding:28px clamp(22px,2.5vw,40px) 54px!important
+ }
+}
+@media(max-width:760px){
+ html body main.app-shell>aside.sidebar,
+ html body main.app-shell>aside.sidebar.nav-expanded,
+ html body main.app-shell>aside.sidebar.nav-collapsed{
+  position:sticky!important;inset:0 auto auto 0!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:54px 42px!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;padding:0 12px 7px!important;overflow:visible!important
+ }
+ html body main.app-shell>aside.sidebar .brand{grid-column:1!important;grid-row:1!important;min-height:50px!important;margin:0!important;padding:0!important;border:0!important}
+ html body main.app-shell>aside.sidebar .nav-caption{display:none!important}
+ html body main.app-shell>aside.sidebar nav.nav-list{
+  grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-direction:row!important;
+  width:100%!important;height:38px!important;min-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;
+  padding:0!important;gap:6px!important
+ }
+ html body main.app-shell>aside.sidebar nav.nav-list>.nav-item,
+ html body main.app-shell>aside.sidebar nav.nav-list>a.nav-item{
+  flex:0 0 auto!important;width:auto!important;min-width:max-content!important;height:33px!important;min-height:33px!important;
+  padding:0 10px!important
+ }
+ html body main.app-shell>aside.sidebar .sidebar-bottom{grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:row!important;width:auto!important;margin:0!important;padding:0!important;border:0!important}
+ html body main.app-shell>aside.sidebar .sidebar-bottom .help-card,
+ html body main.app-shell>aside.sidebar .sidebar-foot{display:none!important}
+ html body main.app-shell>section.main-area{width:100%!important;margin:0!important;min-height:0!important}
+ html body main.app-shell>section.main-area>.topbar{height:52px!important;min-height:52px!important;padding:0 14px!important}
+ html body main.app-shell>section.main-area>.content{padding:18px 14px 32px!important}
+}
