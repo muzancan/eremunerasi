@@ -2795,3 +2795,24 @@ h4{font-size:16px!important;line-height:1.4!important}
 @media(prefers-reduced-motion:reduce){
  .remu-admin-dashboard .remu-ghost,.remu-admin-dashboard .remu-refresh{transition:none!important}
 }
+
+/* FINAL MOTION/SOUND REMOVAL — static, quiet, predictable interface */
+.ui-sound-dock{display:none!important}
+html:focus-within{scroll-behavior:auto!important}
+*,*::before,*::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+.remu-admin-dashboard .remu-page-shell>nav .remu-ghost{
+ display:inline-flex!important;position:relative!important;z-index:20!important;
+ pointer-events:auto!important;cursor:pointer!important;text-decoration:none!important;
+}
+.remu-admin-dashboard .remu-page-shell>nav .remu-ghost svg{
+ flex:none!important;pointer-events:none!important
+}
+.remu-admin-dashboard .aurora-ambient,
+.remu-admin-dashboard .aurora-ambient i,
+.remu-admin-dashboard .remu-hero-admin:after{
+ animation:none!important;transition:none!important
+}

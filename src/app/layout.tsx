@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 import SessionGuard from "@/components/session-guard";
 import UiSoundProvider from "@/components/ui-sound-provider";
@@ -19,3 +19,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     </html>
   );
 }
+
