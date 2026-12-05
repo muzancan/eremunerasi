@@ -916,3 +916,47 @@ html,body{max-width:100%;overflow-x:hidden!important}
     animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
   }
 }
+
+/* NETFLIX-INSPIRED LOGIN — simple, direct and accessible */
+html,body{overflow-x:hidden!important;overflow-y:auto!important}
+.neon-login-page{display:grid!important;place-items:center!important;min-height:100svh!important;height:auto!important;padding:32px 18px!important;background:#232323!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif!important}
+.neon-stage{display:block!important;width:min(100%,480px)!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important}
+.neon-wall{height:auto!important;min-height:0!important;padding:0 0 25px!important;background:transparent!important;overflow:visible!important}
+.neon-wall:before,.neon-wall:after,.wall-cables,.neon-tube,.neon-wall-caption,.cyber-orbit,.cyber-core,.neon-scene:before,.neon-scene:after,.neon-socket,.neon-plug,.neon-cable,.power-label,.plug-hint,.scene-footnote,.neon-led{display:none!important}
+.cyber-portal-mark{position:relative!important;inset:auto!important;display:grid!important;gap:9px!important}
+.cyber-portal-mark b{font:800 25px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:1px!important;color:#fff!important;text-shadow:none!important;animation:none!important}
+.cyber-portal-mark b em{color:#e50914!important}
+.cyber-portal-mark small{font:11px Arial,Helvetica,sans-serif!important;letter-spacing:1.4px!important;color:#b3b3b3!important}
+.cyber-portal-mark small span{display:none!important}
+.neon-scene{height:auto!important;min-height:0!important;overflow:visible!important;background:transparent!important;padding:0!important}
+.neon-login-sign,.neon-stage.powered .neon-login-sign,.card-on .neon-login-sign{
+ position:relative!important;inset:auto!important;display:block!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;transform:none!important;width:100%!important;height:auto!important;min-height:0!important;
+ border:1px solid #454545!important;border-radius:8px!important;background:#2d2d2d!important;
+ box-shadow:0 0 5px rgba(128,128,128,.16)!important;overflow:visible!important;animation:none!important
+}
+.neon-login-sign:before,.neon-login-sign:after{display:none!important}
+.neon-login-content,.form-on .neon-login-content,.neon-stage.powered .neon-login-content{
+ opacity:1!important;transform:none!important;padding:32px!important;animation:none!important
+}
+.neon-open{border:0!important;padding:0!important;color:#e50914!important;font-size:10px!important;letter-spacing:1.5px!important}
+.neon-login-content h2{font:700 27px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:-.4px!important;color:#fff!important;text-shadow:none!important;margin:0 0 7px!important}
+.neon-subtitle{font:13px/1.5 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;color:#b3b3b3!important;margin-bottom:25px!important}
+.neon-form label{font:700 12px Arial,Helvetica,sans-serif!important;letter-spacing:.3px!important;color:#ddd!important;margin-bottom:17px!important}
+.neon-form input{height:48px!important;margin-top:8px!important;padding:0 13px!important;background:#232323!important;color:#fff!important;border:1px solid #666!important;border-radius:4px!important;font:14px Arial,Helvetica,sans-serif!important;box-shadow:none!important}
+.neon-form input:focus{border-color:#e50914!important;box-shadow:0 0 0 2px #e5091433!important}
+.neon-password button{top:19px!important;color:#bbb!important}
+.neon-signin{height:48px!important;margin-top:10px!important;border-radius:4px!important;font:700 14px Arial,Helvetica,sans-serif!important;letter-spacing:.2px!important}
+.neon-form-footer{margin-top:20px!important;color:#aaa!important;font:11px Arial,Helvetica,sans-serif!important;letter-spacing:0!important}
+.neon-error{padding:10px!important;background:#51272a!important;border-radius:4px!important;color:#ffd5d7!important;font-size:12px!important}
+.neon-success{display:none!important}
+.neon-page-footer{display:block!important;margin-top:18px!important;color:#888!important;font:11px Arial,Helvetica,sans-serif!important}
+@media(max-width:600px){
+ .neon-login-page{min-height:100svh!important;padding:22px 16px!important}
+ .neon-stage{width:100%!important}
+ .neon-wall{padding-bottom:20px!important}
+ .neon-login-content,.form-on .neon-login-content{padding:24px 20px!important}
+ .neon-login-content h2{font-size:24px!important}
+ .neon-form input{height:48px!important}
+}
+@media(prefers-reduced-motion:reduce){.neon-login-page *,.neon-login-page *:before,.neon-login-page *:after{animation:none!important;transition:none!important}}

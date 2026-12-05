@@ -1849,3 +1849,65 @@ button:active:not(:disabled){transform:none!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
 }
+
+/* NETFLIX-INSPIRED PRODUCT THEME — adapted for a clinical finance portal */
+:root{--ink:#fff;--muted:#b3b3b3;--line:#454545;--blue:#e50914;--bg:#232323;--portal-bg:#232323;--portal-ink:#fff;--portal-muted:#b3b3b3;--portal-line:#454545;--portal-glass:#2d2d2d}
+html,body{background:#232323!important;color:#fff!important;font-family:Arial,Helvetica,sans-serif}
+.app-shell,.main-area{background:#232323!important}
+.sidebar{background:#232323!important;border-color:#454545!important;box-shadow:none!important}
+.brand-mark{background:#e50914!important;color:#fff!important;border-radius:4px!important}
+.brand-name,.brand-sub{color:#fff!important}
+.nav-item{color:#d1d1d1!important;border-radius:4px!important}
+.nav-item svg{color:#aaa!important}
+.nav-item:hover{background:#383838!important;color:#fff!important}
+.nav-item.active{background:#e50914!important;border-color:#e50914!important;color:#fff!important}
+.nav-item.active svg{color:#fff!important}
+.nav-item small{background:#fff!important;color:#e50914!important}
+.topbar{background:#232323!important;border-color:#454545!important}
+.crumb,.crumb span{color:#aaa!important}.crumb b,.profile-copy b{color:#fff!important}
+.profile-copy span{color:#b3b3b3!important}.avatar{background:#e50914!important;color:#fff!important}
+.content{color:#fff!important}
+.welcome-row,.status-banner,.metric-card,.panel,.form-panel,.period-list-panel,.help-card{
+ background:#2d2d2d!important;color:#fff!important;border:1px solid #454545!important;
+ border-radius:8px!important;box-shadow:0 0 5px rgba(128,128,128,.16)!important
+}
+.welcome-row h1,.section-head h2,.panel-head h3,.metric-value,.metric-card b,.period-list-head h3{color:#fff!important}
+.eyebrow,.subtitle,.section-head p,.panel-head p,.metric-label,.metric-note,.muted{color:#b3b3b3!important}
+.status-banner{background:#2d2d2d!important;border-color:#454545!important}
+.status-banner b,.status-banner span{color:#fff!important}
+.status-symbol{background:#3b3b3b!important;color:#fff!important}
+.status-pill{background:#3b3b3b!important;color:#fff!important}
+.metric-icon,.empty-icon,.period-ring,.help-icon{background:#3b3b3b!important;color:#fff!important}
+.table-wrap{background:#2d2d2d!important;border-color:#454545!important}
+.table-wrap th{background:#383838!important;color:#ddd!important;border-color:#555!important}
+.table-wrap td{color:#eee!important;border-color:#454545!important}
+.table-wrap tbody tr:hover{background:#383838!important}
+input,select,textarea,.field input,.field select,.login-input{background:#232323!important;color:#fff!important;border-color:#666!important}
+input::placeholder,textarea::placeholder{color:#999!important}
+.field,.login-form>label,.period-auth-label{color:#ddd!important}
+button.primary-btn,.primary-btn,.login-submit,.period-auth-confirm,.neon-signin{background:#e50914!important;border:1px solid #e50914!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;border-radius:4px!important}
+button.primary-btn:hover,.primary-btn:hover,.login-submit:hover,.period-auth-confirm:hover{background:#b80710!important}
+.outline-btn,.filter-btn,.small-action,.period-auth-cancel{background:#383838!important;border-color:#666!important;color:#fff!important}
+.text-btn{color:#ff5b63!important}
+.tag{background:#454545!important;color:#fff!important}
+.tag.open,.tag.verified,.tag.approved{background:#164b36!important;color:#c7f7df!important}
+.tag.submitted,.tag.draft,.tag.verification{background:#59451b!important;color:#ffe2a3!important}
+.tag.rejected{background:#5a2528!important;color:#ffd5d7!important}
+.alert.success{background:#183a2b!important;border-color:#286344!important;color:#d2f6e2!important}
+.alert.warning,.alert.error{background:#49351d!important;border-color:#73552a!important;color:#ffe0ae!important}
+.period-count,.period-step-note,.period-locked{background:#383838!important;color:#fff!important;border-color:#555!important}
+.period-auth-modal{background:#2d2d2d!important;color:#fff!important;border-color:#555!important}
+.period-auth-modal h2,.period-auth-setup b{color:#fff!important}
+.period-auth-description,.period-auth-hint,.period-auth-setup small{color:#bbb!important}
+.period-auth-setup{background:#232323!important;border-color:#555!important}
+.period-auth-setup code{background:#383838!important;color:#fff!important;border-color:#555!important}
+.footer,.sidebar-foot{color:#888!important}
+.login-shell{background:#232323!important}
+.login-card{background:#2d2d2d!important;border-color:#555!important;box-shadow:0 0 5px #80808040!important;color:#fff!important;border-radius:8px!important}
+.login-brand b,.login-intro h1{color:#fff!important}
+.login-brand span,.login-intro p,.login-note,.login-footer{color:#b3b3b3!important}
+.login-input input{background:transparent!important;color:#fff!important}
+.login-submit{height:46px!important}
+@media(max-width:1100px){.sidebar{background:#232323!important}}
+@media(max-width:700px){.sidebar{background:#232323!important;border-color:#454545!important}.nav-list{scrollbar-color:#666 transparent}.nav-item{background:transparent!important}.nav-item.active{background:#e50914!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

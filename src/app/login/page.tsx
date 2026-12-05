@@ -29,7 +29,7 @@ export default function LoginPage() {
     observer.observe(scene);
     return () => observer.disconnect();
   }, []);
-  const [plugged, setPlugged] = useState(false);
+  const [plugged, setPlugged] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
   const [socketReady, setSocketReady] = useState(false);
   const [email, setEmail] = useState("");
@@ -37,10 +37,10 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [cardOn, setCardOn] = useState(false);
-  const [formOn, setFormOn] = useState(false);
+  const [cardOn, setCardOn] = useState(true);
+  const [formOn, setFormOn] = useState(true);
   const [connected, setConnected] = useState(false);
-  const [introVisible, setIntroVisible] = useState(true);
+  const [introVisible, setIntroVisible] = useState(false);
   const [introLeaving, setIntroLeaving] = useState(false);
 
   useEffect(() => {
