@@ -3597,3 +3597,27 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .contribution-form .field:has(input[type="search"]){position:relative}
 @media(max-width:1050px){.contribution-form .contribution-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:650px){.contribution-form{padding:15px!important}.contribution-form .contribution-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.contribution-form .field input,.contribution-form .field select{height:46px!important}.contribution-form .primary-btn{width:100%!important;justify-content:center}}
+
+
+/* Employee dashboard refinement ? compact hierarchy and readable KPI cards */
+.employee-workspace .status-banner{margin-bottom:18px!important;padding:17px 20px!important;border-radius:16px!important;background:#10332c!important;border:1px solid #24564b!important;box-shadow:none!important}
+.employee-workspace .status-banner b{font-size:14px!important;color:#e7faf4!important}
+.employee-workspace .status-banner span{font-size:11px!important;line-height:1.6!important;color:#a9cec3!important}
+.employee-workspace .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin-bottom:18px!important}
+.employee-workspace .metric-card{min-height:156px!important;padding:19px 20px!important;border-radius:16px!important;background:#0a211e!important;border:1px solid #21443f!important;box-shadow:none!important}
+.employee-workspace .metric-card:first-child{background:linear-gradient(145deg,#103b35,#0b2824)!important;border-color:#34766c!important}
+.employee-workspace .metric-icon{width:38px!important;height:38px!important;margin-bottom:13px!important;border-radius:11px!important}
+.employee-workspace .metric-label{font-size:11px!important;color:#9dc2b9!important;letter-spacing:.15px}
+.employee-workspace .metric-value{font-size:clamp(23px,2.2vw,30px)!important;line-height:1.15!important;color:#f4fffc!important;overflow-wrap:anywhere}
+.employee-workspace .metric-note{font-size:10px!important;line-height:1.55!important;color:#7fa69d!important}
+.employee-workspace .dashboard-grid{grid-template-columns:minmax(0,1.25fr) minmax(280px,.85fr)!important;gap:14px!important;margin-top:0!important;align-items:stretch!important}
+.employee-workspace .dashboard-grid>.panel{min-height:220px!important;padding:21px!important;border-radius:16px!important;background:#0a211e!important;border:1px solid #21443f!important;box-shadow:none!important}
+.employee-workspace .dashboard-grid .panel-head{padding-bottom:13px!important;border-bottom:1px solid #1b3934!important;margin-bottom:16px!important}
+.employee-workspace .dashboard-grid .panel-head h3{font-size:14px!important;color:#effbf8!important}
+.employee-workspace .dashboard-grid .panel-head p{font-size:10px!important;line-height:1.5!important;color:#83aaa1!important}
+.employee-workspace .dashboard-grid .summary-count{margin:17px 0 13px!important;display:flex!important;align-items:center!important;gap:14px!important}
+.employee-workspace .dashboard-grid .summary-count b{width:66px!important;height:66px!important;flex:0 0 66px!important;border:5px solid #287d80!important;background:#0d302d!important;color:#70e2e7!important;font-size:23px!important}
+.employee-workspace .dashboard-grid .summary-count span{font-size:11px!important;color:#a4c9c0!important}
+.employee-workspace .dashboard-grid .muted{margin:0!important;padding:11px 13px!important;border:1px solid #21443f!important;border-radius:10px!important;background:#102b27!important;color:#9dc2b9!important;font-size:10px!important}
+@media(max-width:900px){.employee-workspace .dashboard-grid{grid-template-columns:1fr!important}}
+@media(max-width:620px){.employee-workspace .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.employee-workspace .metric-card{min-height:138px!important;padding:14px!important}.employee-workspace .metric-card:last-child{grid-column:1/-1}.employee-workspace .dashboard-grid>.panel{min-height:unset!important;padding:16px!important}}
