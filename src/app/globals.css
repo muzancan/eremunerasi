@@ -3988,3 +3988,34 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 @media(prefers-reduced-motion:reduce){
  .remu-dashboard .remu-kpi,.remu-dashboard .remu-panel,.remu-dashboard .remu-hero{animation:none!important;transition:none!important}
 }
+
+
+/* Clear allocation composition: proportional bar + readable breakdown cards */
+.remu-dashboard .allocation-visual{display:grid;gap:16px;padding:8px 0 2px;min-width:0}
+.remu-dashboard .allocation-total-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid #e1ece6;border-radius:13px;background:#f8fbf9}
+.remu-dashboard .allocation-total-row>div{display:grid;gap:4px;min-width:0}
+.remu-dashboard .allocation-total-row span{font-size:11px;font-weight:650;color:#617970}
+.remu-dashboard .allocation-total-row strong{font-size:clamp(16px,1.8vw,21px);line-height:1.3;color:#17483c;overflow-wrap:anywhere}
+.remu-dashboard .allocation-total-row .allocation-total-badge{flex:none;padding:6px 10px;border-radius:9px;background:#e5f5ed;color:#08795f;font-size:12px;font-weight:800}
+.remu-dashboard .allocation-stack{display:flex;width:100%;height:17px;overflow:hidden;border-radius:99px;background:#edf3ef;box-shadow:inset 0 1px 2px rgba(19,62,48,.08)}
+.remu-dashboard .allocation-stack>div{height:100%;min-width:0;transition:width .35s ease}
+.remu-dashboard .allocation-stack>div+div{border-left:2px solid #fff}
+.remu-dashboard .allocation-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.remu-dashboard .allocation-breakdown-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:13px;border:1px solid #e1ebe6;border-radius:13px;background:#fff}
+.remu-dashboard .allocation-card-heading{display:flex;align-items:center;gap:7px;min-width:0}
+.remu-dashboard .allocation-card-dot{width:9px;height:9px;flex:none;border-radius:50%}
+.remu-dashboard .allocation-card-heading b{min-width:0;flex:1;font-size:11px;line-height:1.35;color:#31584d}
+.remu-dashboard .allocation-card-heading strong{flex:none;font-size:15px;line-height:1;color:#1e493e;font-variant-numeric:tabular-nums}
+.remu-dashboard .allocation-breakdown-card p{margin:0;min-height:30px;font-size:10px;line-height:1.45;color:#71847c}
+.remu-dashboard .allocation-card-value{margin-top:auto;font-size:clamp(12px,1.2vw,15px);font-weight:750;line-height:1.35;color:#204c40;overflow-wrap:anywhere}
+.remu-dashboard .allocation-breakdown-card>small{font-size:9px;line-height:1.3;color:#82938c}
+@media(max-width:760px){
+ .remu-dashboard .allocation-breakdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .remu-dashboard .allocation-breakdown-card:last-child{grid-column:1/-1}
+}
+@media(max-width:480px){
+ .remu-dashboard .allocation-breakdown{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .allocation-breakdown-card:last-child{grid-column:auto}
+ .remu-dashboard .allocation-total-row{padding:12px}
+ .remu-dashboard .allocation-breakdown-card{padding:12px}
+}
