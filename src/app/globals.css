@@ -1911,3 +1911,50 @@ button.primary-btn:hover,.primary-btn:hover,.login-submit:hover,.period-auth-con
 @media(max-width:1100px){.sidebar{background:#232323!important}}
 @media(max-width:700px){.sidebar{background:#232323!important;border-color:#454545!important}.nav-list{scrollbar-color:#666 transparent}.nav-item{background:transparent!important}.nav-item.active{background:#e50914!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* HOTFIX: normalize desktop navigation and dashboard contrast */
+@media (min-width:1101px){
+  .app-shell > .sidebar,
+  main.app-shell > aside.sidebar,
+  .sidebar.nav-collapsed,
+  .sidebar.nav-expanded{
+    display:flex!important;flex-direction:row!important;align-items:center!important;
+    justify-content:flex-start!important;gap:18px!important;width:100%!important;
+    min-width:0!important;max-width:none!important;flex-basis:auto!important;
+    min-height:64px!important;height:auto!important;padding:10px 3vw!important;
+    position:sticky!important;top:0!important;z-index:100!important;
+    overflow:visible!important;border-radius:0!important;
+  }
+  .sidebar .brand{flex:0 0 auto!important;display:flex!important;grid-column:auto!important;grid-row:auto!important;padding:0!important;min-width:190px!important}
+  .sidebar .nav-caption{display:none!important}
+  .sidebar .nav-list{display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;grid-column:auto!important;grid-row:auto!important;justify-content:center!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0!important}
+  .sidebar .nav-item{flex:0 0 auto!important;white-space:nowrap!important}
+  .sidebar .sidebar-bottom{display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;margin:0 0 0 auto!important;padding:0!important;border:0!important;grid-column:auto!important;grid-row:auto!important}
+  .sidebar .sidebar-bottom .help-card,.sidebar .sidebar-foot{display:none!important}
+  .sidebar .sidebar-bottom>.nav-item{display:inline-flex!important;align-items:center!important;width:auto!important;height:36px!important;min-height:36px!important;padding:0 12px!important;background:#383838!important;border:1px solid #555!important;color:#fff!important;border-radius:5px!important}
+  .sidebar .sidebar-bottom>.nav-item svg{color:#fff!important}
+  .main-area{width:100%!important;min-width:0!important}
+}
+.sidebar.nav-collapsed,.sidebar.nav-expanded{width:100%!important;flex-basis:auto!important}
+.sidebar .nav-reveal-toggle{display:none!important}
+.dashboard-period-panel .panel-head h3,
+.dashboard-period-panel .panel-head h3 *,
+.period-list-head h3{color:#fff!important}
+.dashboard-period-panel .table-wrap{background:#2d2d2d!important}
+.dashboard-period-panel .table-wrap th{background:#383838!important;color:#eee!important}
+.dashboard-period-panel .table-wrap td,
+.dashboard-period-panel .table-wrap td:first-child,
+.dashboard-period-panel .table-wrap td:first-child b,
+.dashboard-period-panel .table-wrap td:first-child small{color:#ddd!important}
+.dashboard-period-panel .table-wrap tbody tr:hover{background:#383838!important}
+.summary-count b{color:#fff!important}
+.summary-count span,.dashboard-period-panel .muted{color:#b3b3b3!important}
+@media(max-width:1100px){
+  .sidebar.nav-collapsed,.sidebar.nav-expanded{width:100%!important;flex-basis:auto!important}
+}
+@media(max-width:700px){
+  .app-shell>.sidebar{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important}
+  .sidebar .brand{min-width:0!important}
+  .sidebar .nav-list{justify-content:flex-start!important}
+  .sidebar .sidebar-bottom{display:none!important}
+}
