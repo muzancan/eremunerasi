@@ -3675,3 +3675,11 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .employee-submission-foot span:first-child svg{color:#5dd6a2}.employee-submission-foot span:last-child svg{color:#e6b86c}
 @media(max-width:900px){.employee-submission-types{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.employee-submission-types{grid-template-columns:1fr}.employee-pending-summary{padding:12px}.employee-period-label{font-size:9px}}
+/* Shift summary cards: balanced four-column layout */
+.shift-summary-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+.shift-summary-grid>.metric-card{width:100%;min-width:0;min-height:132px;padding:20px 21px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.shift-summary-grid .metric-label{font-size:12px;line-height:1.4;letter-spacing:.1px}
+.shift-summary-grid .metric-value{font-size:clamp(26px,2vw,34px);line-height:1.1;margin:0;font-variant-numeric:tabular-nums}
+.shift-summary-grid .metric-note{font-size:10px;line-height:1.45;margin:0}
+@media(max-width:1050px){.shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.shift-summary-grid{grid-template-columns:1fr!important;gap:10px!important}.shift-summary-grid>.metric-card{min-height:108px;padding:16px}}
