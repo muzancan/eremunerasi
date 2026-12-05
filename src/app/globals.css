@@ -2716,3 +2716,82 @@ h4{font-size:16px!important;line-height:1.4!important}
  :where(table){min-width:640px}
  :where(td){font-size:13px!important}
 }
+
+/* REMUNERATION PAGE — navigation clarity and responsive layout hardening */
+.remu-admin-dashboard>.remu-page-shell>nav{
+ position:relative!important;z-index:5!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:wrap!important;gap:12px!important;width:100%!important;min-width:0!important;
+}
+.remu-admin-dashboard>.remu-page-shell>nav .remu-ghost{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:10px!important;min-height:46px!important;padding:0 19px!important;
+ border:1px solid rgba(15,118,96,.18)!important;border-radius:999px!important;
+ background:#ffffff!important;color:#145747!important;
+ font-size:14px!important;font-weight:800!important;line-height:1.3!important;
+ box-shadow:0 5px 16px rgba(12,70,55,.07)!important;
+ white-space:nowrap!important;text-decoration:none!important;
+}
+.remu-admin-dashboard>.remu-page-shell>nav .remu-ghost:hover{
+ background:#eaf8f1!important;border-color:#69b99a!important;
+ transform:translateY(-1px)
+}
+.remu-admin-dashboard>.remu-page-shell>nav>div{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ flex-wrap:wrap!important;gap:10px!important;min-width:0!important
+}
+.remu-admin-dashboard>.remu-page-shell>nav .remu-refresh{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:9px!important;min-height:46px!important;padding:0 18px!important;
+ border:1px solid rgba(15,118,96,.15)!important;border-radius:999px!important;
+ background:#fff!important;color:#145747!important;font-size:14px!important;
+ font-weight:800!important;white-space:nowrap!important
+}
+.remu-admin-dashboard .remu-hero-admin,
+.remu-admin-dashboard .remu-period,
+.remu-admin-dashboard .remu-receipt-layout,
+.remu-admin-dashboard .remu-receipt-layout>*{
+ position:relative!important;z-index:1!important;min-width:0!important;
+}
+.remu-admin-dashboard .remu-receipt-layout{
+ display:grid!important;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr)!important;
+ width:100%!important;align-items:stretch!important;
+}
+.remu-admin-dashboard .remu-receipt-card,
+.remu-admin-dashboard .remu-receipt-side{min-width:0!important;width:100%!important}
+.remu-admin-dashboard .remu-receipt-fields>*{min-width:0!important}
+.remu-admin-dashboard :is(input,select,button){max-width:100%}
+.remu-admin-dashboard .remu-hero-admin .relative{min-width:0!important}
+.remu-admin-dashboard .remu-hero-admin h1{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .remu-admin-dashboard{padding:20px!important}
+ .remu-admin-dashboard>.remu-page-shell{gap:18px!important}
+ .remu-admin-dashboard .remu-hero-admin{min-height:unset;padding:30px!important;border-radius:24px!important}
+ .remu-admin-dashboard .remu-receipt-layout{grid-template-columns:minmax(0,1fr)!important}
+ .remu-admin-dashboard .remu-receipt-side{min-height:0!important}
+}
+@media(max-width:600px){
+ .remu-admin-dashboard{padding:12px!important}
+ .remu-admin-dashboard>.remu-page-shell>nav{align-items:stretch!important}
+ .remu-admin-dashboard>.remu-page-shell>nav>.remu-ghost{width:100%!important;justify-content:flex-start!important}
+ .remu-admin-dashboard>.remu-page-shell>nav>div{width:100%!important;justify-content:space-between!important}
+ .remu-admin-dashboard>.remu-page-shell>nav>div .remu-refresh{flex:1 1 auto!important}
+ .remu-admin-dashboard .remu-hero-admin{padding:24px 19px!important;border-radius:20px!important}
+ .remu-admin-dashboard .remu-hero-admin h1{font-size:clamp(32px,9vw,44px)!important}
+ .remu-admin-dashboard .remu-hero-admin .relative{gap:20px!important}
+ .remu-admin-dashboard .remu-profile{width:100%!important;min-width:0!important}
+ .remu-admin-dashboard .remu-period{padding:16px!important;gap:12px!important}
+ .remu-admin-dashboard .remu-period select{width:100%!important;min-width:0!important}
+ .remu-admin-dashboard .remu-panel{border-radius:18px!important}
+ .remu-admin-dashboard .remu-panel-head{gap:12px!important;padding:17px!important}
+ .remu-admin-dashboard .remu-panel-head h2{font-size:19px!important}
+ .remu-admin-dashboard .remu-receipt-body{padding:15px!important}
+ .remu-admin-dashboard .remu-receipt-status{align-items:flex-start!important;gap:10px!important;padding:13px!important}
+ .remu-admin-dashboard .remu-receipt-status span{max-width:none!important}
+ .remu-admin-dashboard .remu-side-stat{align-items:flex-start!important;flex-direction:column!important;gap:5px!important}
+ .remu-admin-dashboard .remu-side-stat b{text-align:left!important;overflow-wrap:anywhere}
+ .remu-admin-dashboard .remu-receipt-foot{font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .remu-admin-dashboard .remu-ghost,.remu-admin-dashboard .remu-refresh{transition:none!important}
+}
