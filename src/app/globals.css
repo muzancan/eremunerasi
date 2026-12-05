@@ -3655,3 +3655,23 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .remu-dashboard .metric-card:has(.claim-amount) .small-action{margin-top:auto!important}
 @media(max-width:700px){.remu-dashboard .submission-totals{margin:0 16px 17px;gap:10px}.remu-dashboard .metric-card .claim-amount{font-size:clamp(17px,5vw,23px)!important;min-height:2.4em}}
 
+
+/* Employee submission status: compact, aligned dashboard summary */
+.employee-submission-overview{display:grid;gap:14px;margin-top:4px}
+.employee-pending-summary{display:flex;align-items:center;gap:12px;padding:14px 15px;border:1px solid rgba(69,190,190,.2);border-radius:14px;background:linear-gradient(115deg,rgba(16,91,83,.42),rgba(12,43,40,.35))}
+.employee-pending-icon{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:rgba(79,211,218,.13);color:#70e0e6}
+.employee-pending-summary>div{display:grid;gap:2px;min-width:0}
+.employee-pending-summary>div b{font-size:27px;line-height:1.05;font-weight:800;letter-spacing:-.7px;color:#f4fbfa;font-variant-numeric:tabular-nums}
+.employee-pending-summary>div span{font-size:11px;color:#a9c9c3}
+.employee-period-label{margin-left:auto;padding:6px 9px;border:1px solid rgba(139,190,181,.16);border-radius:8px;color:#a9c9c3;font-size:10px;white-space:nowrap}
+.employee-submission-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.employee-submission-type{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid rgba(115,170,160,.17);border-radius:12px;background:rgba(8,35,32,.65)}
+.employee-type-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:rgba(78,195,194,.1);color:#70dce5}
+.employee-submission-type>div{display:grid;gap:2px;min-width:0}
+.employee-submission-type b{font-size:19px;line-height:1.1;color:#f1faf7;font-variant-numeric:tabular-nums}
+.employee-submission-type span:not(.employee-type-icon){font-size:10px;line-height:1.35;color:#9bbdb5}
+.employee-submission-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:2px;color:#91b7ad;font-size:10px}
+.employee-submission-foot span{display:inline-flex;align-items:center;gap:5px}
+.employee-submission-foot span:first-child svg{color:#5dd6a2}.employee-submission-foot span:last-child svg{color:#e6b86c}
+@media(max-width:900px){.employee-submission-types{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.employee-submission-types{grid-template-columns:1fr}.employee-pending-summary{padding:12px}.employee-period-label{font-size:9px}}
