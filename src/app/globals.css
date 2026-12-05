@@ -3689,3 +3689,29 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .shift-summary-grid>.metric-card{grid-column:auto!important;width:100%;min-width:0;min-height:126px;padding:18px 20px!important;}
 @media(max-width:900px){.shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
 @media(max-width:560px){.shift-summary-grid{grid-template-columns:1fr!important;gap:10px!important;}}
+
+/* Shift summary: keep all four status cards on one desktop row */
+.content .shift-summary-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  gap:12px!important;
+  width:100%!important;
+  align-items:stretch!important;
+}
+.content .shift-summary-grid>.metric-card{
+  grid-column:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:118px!important;
+  padding:17px 18px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:7px!important;
+}
+.content .shift-summary-grid .metric-label{font-size:11px!important;line-height:1.35!important;overflow-wrap:anywhere}
+.content .shift-summary-grid .metric-value{font-size:clamp(23px,1.8vw,30px)!important;line-height:1.1!important;margin:0!important}
+.content .shift-summary-grid .metric-note{font-size:9px!important;line-height:1.35!important;margin:0!important}
+@media(max-width:900px){.content .shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){.content .shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.content .shift-summary-grid>.metric-card{min-height:104px!important;padding:13px!important}}
