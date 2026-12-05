@@ -3186,3 +3186,53 @@ button:disabled{opacity:.55!important;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* TABLE LEGIBILITY HOTFIX — dark, high-contrast data grids */
+html body .app-shell .main-area .content .table-wrap,
+html body .app-shell .main-area .content .period-table-wrap{
+  max-height:none!important;height:auto!important;overflow-x:auto!important;overflow-y:visible!important;
+  background:#0b2421!important;border:1px solid #294b45!important;border-radius:12px!important;
+}
+html body .app-shell .main-area .content table,
+html body .app-shell .main-area .content .table-wrap table,
+html body .app-shell .main-area .content table thead,
+html body .app-shell .main-area .content table tbody{
+  background:#0b2421!important;color:#edf5f2!important;
+}
+html body .app-shell .main-area .content table thead tr,
+html body .app-shell .main-area .content table thead th{
+  background:#173b35!important;color:#d9ece6!important;border-color:#315a51!important;
+  font-size:12px!important;font-weight:800!important;line-height:1.45!important;
+  letter-spacing:.045em!important;padding:15px 14px!important;white-space:nowrap!important;
+}
+html body .app-shell .main-area .content table tbody tr,
+html body .app-shell .main-area .content table tbody tr:nth-child(odd),
+html body .app-shell .main-area .content table tbody tr:nth-child(even){
+  background:#102d28!important;color:#e7f1ed!important;
+}
+html body .app-shell .main-area .content table tbody tr:hover{background:#194239!important}
+html body .app-shell .main-area .content table tbody td,
+html body .app-shell .main-area .content table tbody td *,
+html body .app-shell .main-area .content table tbody td span,
+html body .app-shell .main-area .content table tbody td p,
+html body .app-shell .main-area .content table tbody td small,
+html body .app-shell .main-area .content table tbody td strong,
+html body .app-shell .main-area .content table tbody td b{
+  color:#e7f1ed!important;font-size:14px!important;line-height:1.55!important;
+}
+html body .app-shell .main-area .content table tbody td{
+  padding:15px 14px!important;border-bottom:1px solid #294a43!important;
+  vertical-align:middle!important;background:transparent!important;
+}
+html body .app-shell .main-area .content table tbody td:first-child,
+html body .app-shell .main-area .content table tbody td:first-child *{
+  color:#ffffff!important;font-weight:750!important;
+}
+html body .app-shell .main-area .content table button,
+html body .app-shell .main-area .content table a{font-size:13px!important;font-weight:700!important}
+@media(max-width:760px){
+ html body .app-shell .main-area .content .table-wrap{overflow-x:auto!important;overflow-y:visible!important}
+ html body .app-shell .main-area .content table{min-width:760px!important}
+ html body .app-shell .main-area .content table tbody td{font-size:13px!important;padding:12px 10px!important}
+}
