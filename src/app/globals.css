@@ -3717,32 +3717,32 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 @media(max-width:520px){.content .shift-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.content .shift-summary-grid>.metric-card{min-height:104px!important;padding:13px!important}}
 
 
-/* Remuneration navigation intro: cinematic, lightweight and responsive */
-.remu-transition-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,rgba(26,112,94,.42),transparent 42%),linear-gradient(135deg,#031b19 0%,#062d28 52%,#061c25 100%);color:#f2fffb;animation:remuTransitionReveal 10s cubic-bezier(.16,.75,.24,1) both}
-.remu-transition-overlay:before,.remu-transition-overlay:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(110,231,183,.07) 50%,transparent 58%);transform:translateX(-65%) rotate(-12deg);animation:remuTransitionSweep 5s ease-in-out infinite}
-.remu-transition-overlay:after{animation-delay:1.4s;opacity:.5}
-.remu-transition-content{position:relative;z-index:2;width:min(100%,560px);text-align:center;animation:remuTransitionContent 1.2s .2s both}
-.remu-transition-mark{width:76px;height:76px;margin:0 auto 24px;display:grid;place-items:center;border:1px solid rgba(167,243,208,.35);border-radius:24px;background:linear-gradient(145deg,rgba(52,211,153,.25),rgba(20,184,166,.09));color:#a7f3d0;box-shadow:0 0 55px rgba(45,212,191,.18),inset 0 1px rgba(255,255,255,.15);animation:remuTransitionFloat 3s ease-in-out infinite}
-.remu-transition-kicker{display:block;color:#83d8c0;font-size:10px;font-weight:850;letter-spacing:.24em}
-.remu-transition-content h2{margin:15px 0 0;font-size:clamp(24px,5vw,42px);line-height:1.1;font-weight:850;letter-spacing:-.045em}
-.remu-transition-content h2 b{color:#a7f36e}
-.remu-transition-content p{margin:14px auto 28px;color:#b4d4cb;font-size:13px;line-height:1.7}
-.remu-transition-progress{height:5px;width:min(100%,360px);margin:0 auto 15px;overflow:hidden;border-radius:99px;background:rgba(207,250,229,.13)}
-.remu-transition-progress i{display:block;width:100%;height:100%;border-radius:inherit;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#2dd4bf,#a3e635,#d9f99d);box-shadow:0 0 18px rgba(163,230,53,.35);animation:remuTransitionProgress 9.6s linear .2s forwards}
-.remu-transition-content small{color:#719f94;font-size:8px;font-weight:800;letter-spacing:.13em}
-.remu-transition-content small strong{padding:0 5px;color:#a3e635}
-.remu-transition-orbit{position:absolute;width:min(76vw,620px);aspect-ratio:1;border:1px solid rgba(110,231,183,.1);border-radius:50%;pointer-events:none}
-.remu-transition-orbit:before,.remu-transition-orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#a3e635;box-shadow:0 0 20px #a3e635}
-.remu-transition-orbit:before{top:17%;left:18%}.remu-transition-orbit:after{right:13%;bottom:23%;width:6px;height:6px;background:#5eead4;box-shadow:0 0 18px #5eead4}
-.remu-transition-orbit.orbit-one{animation:remuOrbit 18s linear infinite}
-.remu-transition-orbit.orbit-two{width:min(94vw,790px);border-style:dashed;border-color:rgba(94,234,212,.07);animation:remuOrbit 28s linear infinite reverse}
+/* Minimal animated remuneration loading screen */
+@property --remu-percent{syntax:"<integer>";inherits:false;initial-value:0}
+.remu-transition-overlay{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;overflow:hidden;padding:22px;background:radial-gradient(ellipse at 50% 45%,#0c5145 0%,#062e28 48%,#031b19 100%);color:#f2fffb;animation:remuTransitionReveal 10s ease both}
+.remu-transition-overlay:before{content:"";position:absolute;width:min(76vw,520px);aspect-ratio:1;border:1px solid rgba(167,243,208,.09);border-radius:50%;animation:remuLoaderOrbit 16s linear infinite}
+.remu-transition-overlay:after{content:"";position:absolute;width:min(58vw,390px);aspect-ratio:1;border:1px dashed rgba(94,234,212,.1);border-radius:50%;animation:remuLoaderOrbit 22s linear infinite reverse}
+.remu-transition-content{position:relative;z-index:1;width:min(100%,390px);text-align:center;animation:remuTransitionContent .8s ease both}
+.remu-transition-mark{width:54px;height:54px;margin:0 auto 19px;display:grid;place-items:center;border:1px solid rgba(167,243,208,.3);border-radius:17px;background:rgba(52,211,153,.12);color:#a7f3d0;box-shadow:0 0 35px rgba(45,212,191,.13);animation:remuLoaderFloat 2s ease-in-out infinite}
+.remu-transition-content h2{margin:0 0 25px;font-size:clamp(20px,4vw,28px);line-height:1.15;font-weight:850;letter-spacing:-.04em}
+.remu-transition-content h2 b{color:#a3e635}
+.remu-transition-progress{height:7px;width:min(100%,310px);margin:0 auto 10px;overflow:hidden;border-radius:99px;background:rgba(207,250,229,.15);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.remu-transition-progress i{display:block;width:100%;height:100%;border-radius:inherit;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#2dd4bf,#a3e635);box-shadow:0 0 16px rgba(163,230,53,.35);animation:remuTransitionProgress 9.6s linear .2s forwards}
+.remu-transition-percent{--remu-percent:0;animation:remuPercentCount 9.6s linear .2s forwards;color:#a9d8c9;font-size:12px;font-weight:750;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.remu-transition-percent:after{content:counter(remu-percent) "%";counter-reset:remu-percent var(--remu-percent)}
 @keyframes remuTransitionReveal{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
-@keyframes remuTransitionContent{0%{opacity:0;transform:translateY(18px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes remuTransitionContent{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes remuTransitionProgress{to{transform:scaleX(1)}}
-@keyframes remuTransitionSweep{0%,100%{transform:translateX(-65%) rotate(-12deg)}50%{transform:translateX(65%) rotate(-12deg)}}
-@keyframes remuTransitionFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-@keyframes remuOrbit{to{transform:rotate(360deg)}}
-
+@keyframes remuPercentCount{from{--remu-percent:0}to{--remu-percent:100}}
+@keyframes remuLoaderOrbit{to{transform:rotate(360deg)}}
+@keyframes remuLoaderFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){
+ .remu-transition-overlay{animation-duration:1.2s}
+ .remu-transition-overlay:before,.remu-transition-overlay:after,.remu-transition-mark{animation:none}
+ .remu-transition-progress i{animation-duration:1s}
+ .remu-transition-percent{animation-duration:1s}
+}
+ 
 /* Remuneration page responsive layout refinements */
 .remu-page-shell{min-width:0}
 .remu-dashboard .remu-heading{min-width:0}
