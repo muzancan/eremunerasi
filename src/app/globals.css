@@ -3621,3 +3621,23 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
 .employee-workspace .dashboard-grid .muted{margin:0!important;padding:11px 13px!important;border:1px solid #21443f!important;border-radius:10px!important;background:#102b27!important;color:#9dc2b9!important;font-size:10px!important}
 @media(max-width:900px){.employee-workspace .dashboard-grid{grid-template-columns:1fr!important}}
 @media(max-width:620px){.employee-workspace .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.employee-workspace .metric-card{min-height:138px!important;padding:14px!important}.employee-workspace .metric-card:last-child{grid-column:1/-1}.employee-workspace .dashboard-grid>.panel{min-height:unset!important;padding:16px!important}}
+
+
+/* Employee dashboard workflow: consistent three-step action cards */
+.dashboard-workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 22px 22px;align-items:stretch}
+.dashboard-workflow-step{appearance:none;min-width:0;min-height:104px;display:flex;align-items:center;gap:12px;padding:16px 14px;border:1px solid var(--portal-line,rgba(255,255,255,.14));border-radius:16px;background:var(--portal-glass,rgba(255,255,255,.06));color:var(--portal-ink,#e8f5ef);text-align:left;text-decoration:none;cursor:pointer;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.dashboard-workflow-step:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(45,212,191,.48);background:rgba(20,90,76,.18);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.dashboard-workflow-step.is-primary{background:linear-gradient(120deg,#0d766b,#16a39a);border-color:transparent;color:#fff}
+.dashboard-workflow-step:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.dashboard-workflow-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:rgba(45,212,191,.13);color:#67e8df}
+.dashboard-workflow-step.is-primary .dashboard-workflow-icon{background:rgba(255,255,255,.17);color:#fff}
+.dashboard-workflow-copy{min-width:0;flex:1;display:grid;gap:4px}
+.dashboard-workflow-copy small{font-size:9px;font-weight:800;letter-spacing:1.1px;color:#7ddbd2}
+.dashboard-workflow-step.is-primary .dashboard-workflow-copy small{color:rgba(255,255,255,.78)}
+.dashboard-workflow-copy b{font-size:13px;line-height:1.35;font-weight:800;color:inherit;overflow-wrap:anywhere}
+.dashboard-workflow-copy em{font-size:10px;line-height:1.45;font-style:normal;color:var(--portal-muted,#9bbab1);overflow-wrap:anywhere}
+.dashboard-workflow-step.is-primary .dashboard-workflow-copy em{color:rgba(255,255,255,.82)}
+.dashboard-workflow-arrow{flex:0 0 auto;color:#6bcfc5}
+.dashboard-workflow-step.is-primary .dashboard-workflow-arrow{color:#fff}
+@media(max-width:1050px){.dashboard-workflow{grid-template-columns:1fr;gap:9px}.dashboard-workflow-step{min-height:78px}}
+@media(max-width:700px){.dashboard-workflow{padding:14px;gap:9px}.dashboard-workflow-step{padding:13px;min-height:76px}}
