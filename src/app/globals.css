@@ -3813,3 +3813,178 @@ html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{backgro
  .remu-transition-progress i{animation-duration:1s}
  .remu-transition-orbit,.remu-transition-mark,.remu-transition-overlay:before,.remu-transition-overlay:after{animation:none}
 }
+
+
+/* REMUNERATION DASHBOARD — typography, hierarchy and responsive layout */
+.remu-dashboard{
+  --remu-ink:#163b35;
+  --remu-muted:#58736d;
+  --remu-line:#dce9e4;
+  --remu-green:#07866d;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  color:var(--remu-ink)!important;
+  background:
+    radial-gradient(ellipse at 8% 4%,rgba(76,220,190,.16),transparent 32%),
+    radial-gradient(ellipse at 94% 20%,rgba(170,220,122,.13),transparent 30%),
+    linear-gradient(145deg,#f7fbf9 0%,#eef6f2 54%,#f7faf7 100%)!important;
+  background-attachment:scroll!important;
+  font-size:14px;
+  line-height:1.55;
+  overflow-x:clip;
+}
+.remu-dashboard *{font-family:inherit}
+.remu-dashboard .remu-page-shell{width:min(100%,1480px)!important;gap:25px!important}
+.remu-dashboard nav{min-height:42px;gap:12px}
+.remu-dashboard .remu-ghost,.remu-dashboard .remu-refresh{
+  min-height:42px;padding:10px 15px;border:1px solid #dce9e4;border-radius:12px;
+  background:rgba(255,255,255,.92);color:#28574d;font-size:12px;font-weight:700;
+  box-shadow:0 3px 12px rgba(24,69,56,.045)
+}
+.remu-dashboard .remu-hero{
+  padding:clamp(26px,4vw,44px)!important;border-radius:24px!important;
+  background:linear-gradient(115deg,#0c5145 0%,#087c69 58%,#15947a 100%)!important;
+  box-shadow:0 16px 38px rgba(10,91,72,.14)!important
+}
+.remu-dashboard .remu-hero:before{opacity:.35}
+.remu-dashboard .remu-hero h1{font-size:clamp(34px,4vw,54px)!important;line-height:1.08!important;letter-spacing:-.045em!important}
+.remu-dashboard .remu-eyebrow{font-size:10px!important;letter-spacing:.12em!important}
+.remu-dashboard .remu-hero p{line-height:1.65}
+.remu-dashboard .remu-profile{max-width:340px;min-width:230px;border-radius:16px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.remu-dashboard .remu-profile b{font-size:13px;line-height:1.4}
+.remu-dashboard .remu-profile small{font-size:11px;line-height:1.5}
+.remu-dashboard .remu-period{
+  padding:19px 22px!important;border:1px solid var(--remu-line)!important;border-radius:17px!important;
+  background:rgba(255,255,255,.96)!important;box-shadow:0 7px 22px rgba(23,65,53,.045)!important
+}
+.remu-dashboard .remu-period b{font-size:13px;color:#244b41}
+.remu-dashboard .remu-period p{font-size:12px;color:#617b74;line-height:1.5}
+.remu-dashboard .remu-period select{
+  min-height:43px;min-width:min(260px,100%);border:1px solid #cbded6;border-radius:10px;
+  color:#244b41;background:#fff;font:600 13px inherit
+}
+.remu-dashboard .remu-heading{align-items:center;gap:16px;margin:2px 2px 0}
+.remu-dashboard .remu-heading>div>span,.remu-dashboard .remu-panel-head>div>span{
+  color:#07866d;font-size:10px;font-weight:800;letter-spacing:.12em
+}
+.remu-dashboard .remu-heading h2{margin-top:5px;font-size:clamp(20px,2vw,25px);line-height:1.25;letter-spacing:-.035em;color:#193f36}
+.remu-dashboard .remu-heading p,.remu-dashboard .remu-panel-head p{font-size:12px;line-height:1.55;color:#617a73}
+.remu-dashboard .remu-ok,.remu-dashboard .remu-wait{font-size:10px;letter-spacing:.04em;padding:8px 12px;white-space:nowrap}
+.remu-dashboard .remu-kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
+.remu-dashboard .remu-kpi{
+  min-height:150px;padding:19px 20px!important;border:1px solid #dce9e4!important;
+  border-radius:17px!important;background:#fff!important;box-shadow:0 6px 18px rgba(24,69,56,.055)!important
+}
+.remu-dashboard .remu-kpi:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(24,69,56,.09)!important}
+.remu-dashboard .remu-kpi>div:first-child{font-size:12px;line-height:1.45;color:#526e66}
+.remu-dashboard .remu-kpi i{width:36px;height:36px;border-radius:11px}
+.remu-dashboard .remu-kpi strong{margin-top:15px;font-size:clamp(20px,1.8vw,27px);line-height:1.2;color:#17463b;letter-spacing:-.035em}
+.remu-dashboard .remu-kpi small{margin-top:8px;font-size:11px;line-height:1.5;color:#647e76}
+.remu-dashboard .grid.xl\\:grid-cols-\\[1\\.15fr_\\.85fr\\]{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;gap:16px!important;align-items:stretch}
+.remu-dashboard .remu-panel{
+  min-width:0;border:1px solid #dce9e4!important;border-radius:19px!important;
+  background:rgba(255,255,255,.98)!important;box-shadow:0 8px 24px rgba(24,69,56,.055)!important;
+  backdrop-filter:none!important
+}
+.remu-dashboard .remu-panel-head{min-height:94px;padding:20px 22px!important;gap:14px;border-bottom:1px solid #e8f0ec!important}
+.remu-dashboard .remu-panel-head h2{font-size:clamp(17px,1.6vw,21px);line-height:1.3;letter-spacing:-.03em;color:#193f36}
+.remu-dashboard .remu-panel-head>svg{flex:none;width:23px;color:#079879}
+.remu-dashboard .remu-flow{padding:19px 21px!important}
+.remu-dashboard .remu-flow-top{font-size:12px;line-height:1.5;color:#536f67}
+.remu-dashboard .remu-flow-top b{font-size:14px;color:#1a493d}
+.remu-dashboard .remu-flow-bar{height:10px;margin:14px 0 18px;background:#e7f0eb}
+.remu-dashboard .remu-flow-bar i{background:linear-gradient(90deg,#0d9b7a,#38c9a2,#a3dc42);box-shadow:none}
+.remu-dashboard .allocation-donut-layout{grid-template-columns:minmax(155px,.8fr) minmax(0,1.2fr);gap:16px;padding:5px 0 10px}
+.remu-dashboard .allocation-donut-wrap{width:min(100%,218px)}
+.remu-dashboard .allocation-donut-center{color:#244b41}
+.remu-dashboard .allocation-donut-center span{font-size:11px;line-height:1.4;color:#5e786f}
+.remu-dashboard .allocation-donut-center strong{font-size:clamp(15px,1.5vw,20px);line-height:1.25;overflow-wrap:anywhere}
+.remu-dashboard .allocation-donut-center small{font-size:10px;color:#70877f}
+.remu-dashboard .allocation-legend{display:grid;gap:8px;min-width:0}
+.remu-dashboard .allocation-legend-row{
+  display:grid;grid-template-columns:9px minmax(0,1fr) auto;align-items:center;gap:9px;
+  min-width:0;padding:10px 11px;border:1px solid #e6efea;border-radius:12px;
+  background:#f9fcfa;text-align:left
+}
+.remu-dashboard .allocation-legend-row.active{border-color:#b9e3d4;background:#f0faf5}
+.remu-dashboard .allocation-legend-row:disabled{opacity:.82}
+.remu-dashboard .allocation-legend-row .legend-dot{width:8px;height:8px;border-radius:50%}
+.remu-dashboard .allocation-legend-row .legend-copy{display:grid;gap:3px;min-width:0}
+.remu-dashboard .allocation-legend-row .legend-copy b{font-size:11px;line-height:1.4;color:#31584d}
+.remu-dashboard .allocation-legend-row .legend-copy small{font-size:10px;line-height:1.45;color:#71877f}
+.remu-dashboard .allocation-legend-row>strong{font-size:12px;color:#45665b}
+.remu-dashboard .remu-outside{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:7px;padding:11px 13px;border:1px solid #e0ebe5;border-radius:12px;background:#f5f9f6;color:#536f65;font-size:11px;line-height:1.5}
+.remu-dashboard .remu-outside b{font-size:13px;color:#244b41}
+.remu-dashboard .remu-personal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px!important}
+.remu-dashboard .remu-personal>div{min-width:0;padding:15px;border:1px solid #e0ebe5;border-radius:14px;background:#fbfdfb}
+.remu-dashboard .remu-personal span{font-size:11px;line-height:1.4;color:#58736b}
+.remu-dashboard .remu-personal b{font-size:clamp(23px,2vw,29px);line-height:1.2;color:#17483c}
+.remu-dashboard .remu-personal p{font-size:10px;line-height:1.55;color:#687f77}
+.remu-dashboard .aurora-empty{
+  display:flex;align-items:center;gap:12px;margin:0 16px 16px!important;padding:15px!important;
+  min-height:74px;border:1px dashed #b9ded0!important;border-radius:13px!important;
+  background:#f3faf6!important;color:#315d50!important
+}
+.remu-dashboard .aurora-empty .empty-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:10px;background:#e4f3eb;color:#47796a}
+.remu-dashboard .aurora-empty b{font-size:11px;line-height:1.4;color:#285246}
+.remu-dashboard .aurora-empty p{font-size:11px;line-height:1.5;color:#617c72}
+.remu-dashboard .aurora-empty .empty-sparkle{flex:none;color:#0d9b7a}
+.remu-dashboard .remu-result{margin:0 16px 16px;padding:17px;border-radius:14px;background:linear-gradient(125deg,#0d5144,#0c7965)}
+.remu-dashboard .remu-note{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border:1px solid #dce9e4;border-radius:14px;background:#fff;color:#42655a}
+.remu-dashboard .remu-note>svg{flex:none;color:#0b9878}
+.remu-dashboard .remu-note b{font-size:12px;color:#285246}
+.remu-dashboard .remu-note p{font-size:11px;line-height:1.6;color:#627b72}
+.remu-dashboard footer{font-size:10px;letter-spacing:.04em;color:#71877f}
+.remu-dashboard .remu-receipt-layout{grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}
+.remu-dashboard .remu-receipt-fields{gap:15px}
+.remu-dashboard .remu-receipt-fields label{font-size:12px;line-height:1.5;color:#385e52}
+.remu-dashboard .remu-receipt-fields small{font-size:10px;line-height:1.5;color:#6c8279}
+.remu-dashboard .remu-receipt-fields input{font-size:13px}
+.remu-dashboard .remu-side-stat{padding:14px 0;border-bottom:1px solid #e8f0ec}
+.remu-dashboard .remu-side-stat span{font-size:11px;color:#627b72}
+.remu-dashboard .remu-side-stat b{font-size:13px;color:#254b40}
+.remu-dashboard .remu-side-callout{border-radius:13px;background:#f0faf5;color:#42665a}
+@media(max-width:1120px){
+ .remu-dashboard .remu-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .remu-dashboard .grid.xl\\:grid-cols-\\[1\\.15fr_\\.85fr\\]{grid-template-columns:minmax(0,1fr)!important}
+ .remu-dashboard .remu-receipt-layout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:760px){
+ .remu-dashboard{padding:14px!important}
+ .remu-dashboard .remu-page-shell{gap:18px!important}
+ .remu-dashboard nav{align-items:center}
+ .remu-dashboard .remu-hero{padding:23px 20px!important;border-radius:19px!important}
+ .remu-dashboard .remu-hero h1{font-size:clamp(31px,8vw,42px)!important}
+ .remu-dashboard .remu-profile{width:100%;max-width:none;min-width:0}
+ .remu-dashboard .remu-period{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:16px!important}
+ .remu-dashboard .remu-period select{width:100%;min-width:0}
+ .remu-dashboard .remu-heading{align-items:flex-start;flex-direction:column}
+ .remu-dashboard .remu-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .remu-dashboard .remu-kpi{min-height:137px;padding:15px!important}
+ .remu-dashboard .remu-kpi>div:first-child{font-size:11px}
+ .remu-dashboard .remu-kpi strong{font-size:clamp(18px,4vw,23px)}
+ .remu-dashboard .remu-panel-head{min-height:82px;padding:16px!important}
+ .remu-dashboard .remu-flow{padding:15px!important}
+ .remu-dashboard .allocation-donut-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .remu-dashboard .allocation-donut-wrap{width:min(68vw,220px)}
+ .remu-dashboard .allocation-legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .remu-dashboard .allocation-legend-row{padding:10px;grid-template-columns:8px minmax(0,1fr) auto}
+ .remu-dashboard .remu-personal{padding:13px!important}
+ .remu-dashboard .remu-note{padding:14px}
+}
+@media(max-width:480px){
+ .remu-dashboard{padding:10px!important}
+ .remu-dashboard .remu-page-shell{gap:14px!important}
+ .remu-dashboard nav{gap:7px}
+ .remu-dashboard .remu-ghost,.remu-dashboard .remu-refresh{min-height:39px;padding:8px 10px;font-size:10px}
+ .remu-dashboard .remu-kpis{grid-template-columns:minmax(0,1fr)!important}
+ .remu-dashboard .remu-kpi{min-height:120px}
+ .remu-dashboard .remu-personal{grid-template-columns:minmax(0,1fr)!important}
+ .remu-dashboard .allocation-legend{grid-template-columns:minmax(0,1fr)}
+ .remu-dashboard .remu-outside{align-items:flex-start;flex-direction:column}
+ .remu-dashboard .remu-panel-head h2{font-size:17px}
+ .remu-dashboard .remu-heading h2{font-size:20px}
+ .remu-dashboard .remu-note{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ .remu-dashboard .remu-kpi,.remu-dashboard .remu-panel,.remu-dashboard .remu-hero{animation:none!important;transition:none!important}
+}
