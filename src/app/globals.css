@@ -3364,3 +3364,75 @@ html body .app-shell .main-area .content .period-list-panel .period-table td:nth
     min-width:136px!important;min-height:36px!important;
   }
 }
+
+
+/* SHIFT SUBMISSION TABLE — dark-theme empty state and readable rows */
+html body .app-shell .main-area .content .shift-table-wrap{
+  width:100%!important;max-width:100%!important;overflow-x:auto!important;
+  overflow-y:hidden!important;padding:12px 14px 14px!important;
+  background:#0a211e!important;border:1px solid #2a4e47!important;
+  border-radius:14px!important;scrollbar-color:#527d73 #102b26!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap table.shift-table{
+  width:100%!important;min-width:980px!important;table-layout:fixed!important;
+  border-collapse:separate!important;border-spacing:0!important;
+  background:#0a211e!important;color:#edf6f3!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th{
+  padding:14px 12px!important;background:#173c35!important;color:#dcece7!important;
+  border-bottom:1px solid #3b665b!important;font-size:12px!important;
+  font-weight:800!important;letter-spacing:.045em!important;text-align:left!important;
+  white-space:nowrap!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table td{
+  padding:14px 12px!important;background:#0d2924!important;color:#e4efeb!important;
+  border-bottom:1px solid #24463f!important;font-size:13px!important;
+  line-height:1.5!important;vertical-align:middle!important;overflow-wrap:anywhere!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table tbody tr:nth-child(even) td{background:#102f29!important}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table tbody tr:hover td{background:#173a33!important}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(1){width:12%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(2){width:19%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(3){width:14%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(4){width:18%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(5){width:11%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(6){width:12%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table th:nth-child(7){width:14%}
+html body .app-shell .main-area .content .shift-table-wrap .shift-table td.empty-cell{
+  padding:0!important;background:#0d2924!important;border:0!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .empty-state.compact{
+  min-height:170px!important;margin:0!important;padding:30px 20px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:9px!important;text-align:center!important;
+  background:linear-gradient(180deg,#102f29 0%,#0d2924 100%)!important;
+  border:1px dashed #3b665b!important;border-radius:0 0 10px 10px!important;
+  color:#b9d0c8!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .empty-state.compact .empty-state-icon{
+  width:44px!important;height:44px!important;display:grid!important;place-items:center!important;
+  margin-bottom:2px!important;border:1px solid #35685f!important;border-radius:13px!important;
+  background:#17423b!important;color:#75dce1!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .empty-state.compact b{
+  color:#f0f8f5!important;font-size:14px!important;font-weight:800!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .empty-state.compact span:not(.empty-state-icon){
+  color:#a9c2ba!important;font-size:12px!important;line-height:1.6!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .tag{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:92px!important;min-height:30px!important;padding:5px 11px!important;
+  border:1px solid #3b665b!important;border-radius:999px!important;
+  background:#173c35!important;color:#bfeee0!important;font-size:11px!important;
+  font-weight:800!important;white-space:nowrap!important;
+}
+html body .app-shell .main-area .content .shift-table-wrap .tag.submitted{background:#493817!important;border-color:#92702b!important;color:#ffe09a!important}
+html body .app-shell .main-area .content .shift-table-wrap .tag.verified{background:#123e32!important;border-color:#267a5c!important;color:#8df2bd!important}
+html body .app-shell .main-area .content .shift-table-wrap .tag.rejected{background:#482327!important;border-color:#93414b!important;color:#ffb8bd!important}
+@media(max-width:700px){
+  html body .app-shell .main-area .content .shift-table-wrap{padding:8px!important}
+  html body .app-shell .main-area .content .shift-table-wrap .shift-table{min-width:940px!important}
+  html body .app-shell .main-area .content .shift-table-wrap .shift-table th,
+  html body .app-shell .main-area .content .shift-table-wrap .shift-table td{padding:11px 9px!important}
+}
